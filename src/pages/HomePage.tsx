@@ -14,12 +14,14 @@ export function HomePage() {
               {SITE_INFO.firmName} · Telangana, India
             </p>
 
-            <h1 className="hero-headline hero-animate" id="hero-headline" data-delay="1">
+            <p className="hero-headline hero-animate" data-delay="1">
               Committed to the Principles of Law.
-            </h1>
+            </p>
 
             <div className="hero-identity hero-animate" data-delay="2">
-              <p className="identity-name">NOMULA PRASANNA KUMAR P</p>
+              <h1 className="identity-name" id="hero-headline">
+                NOMULA PRASANNA KUMAR P
+              </h1>
               <p className="identity-designation">HIGH COURT ADVOCATE · LL.B., MCJ</p>
             </div>
 

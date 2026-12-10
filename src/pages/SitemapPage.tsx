@@ -15,11 +15,11 @@ export function SitemapPage() {
           <div>
             <p className="section-index">SITE ARCHITECTURE &amp; JURISDICTIONS</p>
             <h1 className="section-title" id="sitemap-heading">
-              Sitemap
+              Sitemap — Advocate Nomula Prasanna Kumar P
             </h1>
           </div>
           <p className="section-lead">
-            Complete directory of pages, practice domains, and Telangana court jurisdictions served by {SITE_INFO.firmName} and Advocate {SITE_INFO.brandName}.
+            Complete directory of pages, practice areas, and Telangana court jurisdictions for <strong>Advocate {SITE_INFO.brandName}</strong> and <strong>{SITE_INFO.firmName}</strong> (LL.B., M.C.J., High Court Advocate).
           </p>
         </div>
 
@@ -45,7 +45,7 @@ export function SitemapPage() {
                 </Link>
               </li>
               <li>
-                <a href="/sitemap.xml" className="sitemap-link">
+                <a href={`${import.meta.env.BASE_URL}sitemap.xml`} className="sitemap-link">
                   <span>XML</span> XML Sitemap
                 </a>
               </li>
@@ -53,7 +53,7 @@ export function SitemapPage() {
           </div>
 
           <div className="sitemap-block">
-            <h2 className="narrative-heading">Practice Areas</h2>
+            <h2 className="narrative-heading">Practice Areas — {SITE_INFO.firmName}</h2>
             <ul className="sitemap-list">
               {PRACTICE_AREAS.map((area) => (
                 <li key={area.number}>
@@ -66,9 +66,11 @@ export function SitemapPage() {
           </div>
 
           <div className="sitemap-block sitemap-block-wide">
-            <h2 className="narrative-heading">Courts &amp; Locations Served (Telangana)</h2>
+            <h2 className="narrative-heading">
+              Advocate {SITE_INFO.brandName} — Courts &amp; Jurisdictions Served
+            </h2>
             <p className="sitemap-note">
-              Advocate {SITE_INFO.brandName} and {SITE_INFO.firmName} legal associates represent clients across Hyderabad and surrounding Telangana court jurisdictions:
+              Advocate {SITE_INFO.brandName} (Nomula Prasanna Kumar) and {SITE_INFO.firmName} legal associates represent clients across Hyderabad and surrounding Telangana court jurisdictions:
             </p>
             <ul className="jurisdiction-tags">
               {COURT_JURISDICTIONS.map((place) => (

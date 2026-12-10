@@ -1,10 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://venkatasrith.github.io/advocateprasannakumar/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://venkatasrith.github.io/advocateprasannakumar/assets/images/advocate.jpg</image:loc>
+      <image:title>Advocate Nomula Prasanna Kumar P — Nomula Law Firm</image:title>
+      <image:caption>High Court Advocate Nomula Prasanna Kumar P at the High Court for the State of Telangana, Hyderabad</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://venkatasrith.github.io/advocateprasannakumar/assets/images/logo.jpg</image:loc>
+      <image:title>Nomula Law Firm Official Emblem</image:title>
+      <image:caption>Nomula Law Firm — Advocates &amp; Legal Counsel led by Advocate Nomula Prasanna Kumar P</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://venkatasrith.github.io/advocateprasannakumar/about</loc>
@@ -28,13 +39,23 @@
     <loc>https://venkatasrith.github.io/advocateprasannakumar/media</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://venkatasrith.github.io/advocateprasannakumar/assets/media/hc-dome.jpg</image:loc>
+      <image:title>Advocate Nomula Prasanna Kumar P — High Court for the State of Telangana</image:title>
+      <image:caption>Advocate Nomula Prasanna Kumar P on the steps of the High Court for the State of Telangana, Hyderabad</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://venkatasrith.github.io/advocateprasannakumar/assets/media/chamber-signboard.jpg</image:loc>
+      <image:title>Nomula Law Firm Chamber Nameplate — Advocate Nomula Prasanna Kumar P</image:title>
+      <image:caption>Nomula Prasanna Kumar P (M.C.J., LL.B.), High Court Advocate chamber in Uppal, Medchal-Malkajgiri</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://venkatasrith.github.io/advocateprasannakumar/gallery</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://venkatasrith.github.io/advocateprasannakumar/videos</loc>
@@ -46,13 +67,13 @@
     <loc>https://venkatasrith.github.io/advocateprasannakumar/contact</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://venkatasrith.github.io/advocateprasannakumar/sitemap</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://venkatasrith.github.io/advocateprasannakumar/disclaimer</loc>
