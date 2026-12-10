@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   build-and-verify:
-    name: Typecheck, Build & Smoke Test
+    name: Typecheck, Build, SEO & Smoke Test
     runs-on: ubuntu-latest
 
     steps:
@@ -38,14 +38,21 @@ jobs:
       - name: Build production bundle
         run: npm run build
 
-      - name: Verify required build outputs and assets
+      - name: Verify required build outputs, SEO files & media assets
         run: |
           test -f dist/index.html
           test -f dist/sitemap.xml
           test -f dist/robots.txt
+          grep -q "https://nomulalawfirm.in/" dist/sitemap.xml
+          grep -q "https://nomulalawfirm.in/sitemap.xml" dist/robots.txt
           test -f dist/assets/images/logo.jpg
           test -f dist/assets/images/advocate.jpg
-          test -f dist/assets/images/practice/criminal.jpg
+          for img in ndps constitutional criminal cybercrime cgst customs cbi civil family ni-act endorsements statutory; do
+            test -f "dist/assets/images/practice/${img}.jpg"
+          done
+          for media in hc-dome hc-portrait hc-steps hc-wing chamber-signboard chamber-entrance chamber-entrance-library chamber-lounge chamber-library chamber-desk; do
+            test -f "dist/assets/media/${media}.jpg"
+          done
 
       - name: Smoke test preview server
         run: |
@@ -53,7 +60,7 @@ jobs:
           SERVER_PID=$!
           trap "kill $SERVER_PID 2>/dev/null || true" EXIT
           sleep 2
-          for path in "/" "/sitemap.xml" "/robots.txt" "/assets/images/logo.jpg" "/assets/images/advocate.jpg"; do
+          for path in "/" "/sitemap.xml" "/robots.txt" "/assets/images/logo.jpg" "/assets/images/advocate.jpg" "/assets/media/hc-dome.jpg"; do
             STATUS=$(curl -s -o /dev/null -w "%{http_code}" "http://localhost:4173${path}")
             echo "${path} -> ${STATUS}"
             test "$STATUS" -eq 200
