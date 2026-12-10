@@ -1609,6 +1609,50 @@ code {
   padding: clamp(1.5rem, 3vw, 2.5rem);
 }
 
+.whatsapp-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.whatsapp-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.whatsapp-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #1B7A43;
+  color: #FFFFFF;
+}
+
+.whatsapp-number-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+}
+
+.btn-whatsapp {
+  background: #1B7A43;
+  border-color: #1B7A43;
+  color: #FFFFFF;
+}
+
+.btn-whatsapp:hover {
+  background: #145F34;
+  border-color: #145F34;
+  color: #FFFFFF;
+}
+
 .form-heading {
   font-family: var(--font-serif);
   font-size: 1.65rem;

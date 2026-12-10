@@ -19,65 +19,95 @@ import { VideosPage } from './pages/VideosPage';
 interface PageMeta {
   title: string;
   description: string;
+  keywords: string;
 }
+
+const DEFAULT_KEYWORDS =
+  'best advocate near me, advocate near me, best lawyer near me, high court advocate near me, Nomula Law Firm, Nomula Prasanna Kumar P, Uppal advocate, Kukatpally court advocate, Rajendranagar court advocate, LB Nagar court advocate, Nampally court advocate, Medchal court advocate, Malkajgiri court advocate, Hyderabad advocate';
 
 const PAGE_META: Record<string, PageMeta> = {
   '/': {
     title: 'Nomula Law Firm — Best Advocate Near Me | High Court Advocate Hyderabad & Telangana',
     description:
       'Best advocate and legal associates near Uppal, Hyderabad, Kukatpally, Rajendranagar, LB Nagar, Nampally, Medchal & Malkajgiri. Nomula Law Firm led by High Court Advocate Nomula Prasanna Kumar P (LL.B., MCJ), 10+ years experience, NDPS Narcotics Specialist.',
+    keywords: DEFAULT_KEYWORDS,
   },
   '/about': {
     title: 'About Best High Court Advocate Near Me — Nomula Prasanna Kumar P | Nomula Law Firm',
     description:
       'Profile of High Court Advocate Nomula Prasanna Kumar P (LL.B., M.C.J.), 10+ years standing, NDPS Narcotics Specialist, chamber in Uppal, Hyderabad, Telangana.',
+    keywords:
+      'Advocate Nomula Prasanna Kumar P, LL.B. MCJ advocate, High Court advocate Telangana, NDPS specialist Hyderabad, best advocate near me',
   },
   '/practice': {
     title: 'Practice Areas — Criminal, NDPS, Cybercrime, CGST, Customs, CBI Lawyer Near Me | Nomula Law Firm',
     description:
       'Legal representation near you in Hyderabad and Telangana: NDPS Narcotics Specialist, Constitutional Writs, Criminal Law, Cybercrime, CGST, Customs, CBI Defence, Civil, Family, NI Act, and Endorsements.',
+    keywords:
+      'NDPS advocate near me, cybercrime lawyer near me, CGST advocate Hyderabad, customs advocate Telangana, CBI defence advocate Hyderabad, criminal lawyer near me, legal endorsements Uppal',
   },
   '/experience': {
     title: 'Experience & Courts Near Me — High Court, Kukatpally, Nampally, LB Nagar | Nomula Law Firm',
     description:
       '10+ years of litigation before the High Court for the State of Telangana, Nampally, Kukatpally, Rajendranagar, LB Nagar Ranga Reddy, Uppal, Medchal & Malkajgiri Courts.',
+    keywords:
+      'High Court for the State of Telangana advocate, Kukatpally court advocate, Nampally criminal court advocate, LB Nagar Ranga Reddy court advocate, Rajendranagar court advocate, Medchal Malkajgiri advocate',
   },
   '/media': {
-    title: 'Media Archive — Nomula Law Firm',
+    title: 'Media Archive — Nomula Law Firm | Hyderabad & Uppal Chamber',
     description:
       'Photographs of the High Court for the State of Telangana and Nomula Law Firm chamber in Uppal, Hyderabad.',
+    keywords:
+      'Nomula Law Firm media, High Court Telangana advocate photos, Uppal law firm chamber',
   },
   '/gallery': {
     title: 'Public Activities & Gallery — Nomula Law Firm',
     description:
       'High Court appearances, chamber gallery, and @nomula_law_firm.hyd updates.',
+    keywords:
+      'Nomula Law Firm gallery, @nomula_law_firm.hyd, High Court advocate Hyderabad',
   },
   '/videos': {
     title: 'Videos & Legal Briefings — Nomula Law Firm',
     description:
       'Recorded legal awareness briefings and public commentary by Advocate Nomula Prasanna Kumar P.',
+    keywords:
+      'Nomula Law Firm videos, legal awareness Telangana, Advocate Nomula Prasanna Kumar P YouTube',
   },
   '/contact': {
-    title: 'Contact Advocate Near Uppal, Hyderabad — Nomula Law Firm',
+    title: 'WhatsApp Enquiry & Contact Advocate Near Uppal, Hyderabad — Nomula Law Firm',
     description:
-      'Contact Nomula Law Firm at # 2-3-35/4/A, Beside ICICI Bank, Devilal Complex Main Road, Uppal, Medchal-Malkajgiri Dist - 500039. Call 9866769461, 6301142868, 8374389299 or email nomulalawfirm@gmail.com.',
+      'Connect on WhatsApp (+91 9866769461) or visit Nomula Law Firm at Devilal Complex Main Road, Uppal, Medchal-Malkajgiri Dist - 500039. Phone: 9866769461, 6301142868, 8374389299.',
+    keywords:
+      'advocate near Uppal, advocate WhatsApp Hyderabad, Nomula Law Firm contact, 9866769461, lawyer near me Uppal',
   },
   '/disclaimer': {
     title: 'Copyright & Disclaimer — Nomula Law Firm',
     description:
       'Bar Council of India informational notice, legal disclaimer, and copyright protection for Nomula Law Firm.',
+    keywords: 'Nomula Law Firm disclaimer, Bar Council of India notice, copyright',
   },
   '/sitemap': {
     title: 'Sitemap & Telangana Court Jurisdictions — Nomula Law Firm',
     description:
       'Directory of pages, legal practice areas, and Telangana court jurisdictions including Uppal, Hyderabad, Kukatpally, Rajendranagar, LB Nagar, Nampally, Medchal, and Malkajgiri.',
+    keywords: DEFAULT_KEYWORDS,
   },
   '/developers': {
-    title: 'Developers — Nomula Law Firm',
+    title: 'Venkat Asrith & Sunny Pendela — Web Developers | Nomula Law Firm',
     description:
-      'Web engineering credits for the Nomula Law Firm website: Venkat Asrith and Sunny Pendela.',
+      'Web engineering and React TypeScript development by Venkat Asrith and Sunny Pendela for Nomula Law Firm, Hyderabad, Telangana.',
+    keywords:
+      'Venkat Asrith, Sunny Pendela, Venkat Asrith web developer, Sunny Pendela web developer, React TypeScript developer Hyderabad, Nomula Law Firm developers',
   },
 };
+
+function setMetaTag(selector: string, content: string) {
+  const el = document.querySelector(selector);
+  if (el) {
+    el.setAttribute('content', content);
+  }
+}
 
 function RouteEffects() {
   const { pathname } = useLocation();
@@ -86,14 +116,17 @@ function RouteEffects() {
     window.scrollTo({ top: 0, behavior: 'auto' });
     const meta = PAGE_META[pathname] || {
       title: '404 Page Not Found — Nomula Law Firm',
-      description:
-        'The requested page was not found on the Nomula Law Firm website.',
+      description: 'The requested page was not found on the Nomula Law Firm website.',
+      keywords: DEFAULT_KEYWORDS,
     };
+
     document.title = meta.title;
-    const descTag = document.querySelector('meta[name="description"]');
-    if (descTag) {
-      descTag.setAttribute('content', meta.description);
-    }
+    setMetaTag('meta[name="description"]', meta.description);
+    setMetaTag('meta[name="keywords"]', meta.keywords);
+    setMetaTag('meta[property="og:title"]', meta.title);
+    setMetaTag('meta[property="og:description"]', meta.description);
+    setMetaTag('meta[name="twitter:title"]', meta.title);
+    setMetaTag('meta[name="twitter:description"]', meta.description);
   }, [pathname]);
 
   return null;
