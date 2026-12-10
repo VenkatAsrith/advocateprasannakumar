@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 
 export interface LightboxData {
   kicker: string;
@@ -46,7 +47,7 @@ export function LightboxModal({ data, onClose, onPrev, onNext }: LightboxModalPr
 
   if (!data) return null;
 
-  return (
+  return createPortal(
     <div
       className="modal-backdrop"
       role="dialog"
@@ -115,6 +116,7 @@ export function LightboxModal({ data, onClose, onPrev, onNext }: LightboxModalPr
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

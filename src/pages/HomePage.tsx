@@ -68,9 +68,9 @@ export function HomePage() {
                 <img
                   className="hero-portrait-img"
                   src={SITE_INFO.portraitSrc}
-                  alt="Advocate Nomula Prasanna Kumar P at the High Court for the State of Telangana"
+                  alt="Portrait of Advocate Nomula Prasanna Kumar P"
                   width={768}
-                  height={1024}
+                  height={990}
                   fetchPriority="high"
                   onError={() => setPortraitFailed(true)}
                 />

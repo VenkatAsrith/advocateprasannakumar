@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { VideoBriefing } from '../data/profileData';
 
 interface VideoModalProps {
@@ -29,7 +30,7 @@ export function VideoModal({ video, onClose }: VideoModalProps) {
 
   if (!video) return null;
 
-  return (
+  return createPortal(
     <div
       className="modal-backdrop"
       role="dialog"
@@ -79,6 +80,7 @@ export function VideoModal({ video, onClose }: VideoModalProps) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

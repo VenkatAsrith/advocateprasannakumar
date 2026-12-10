@@ -4,9 +4,10 @@ Official web platform for **Nomula Law Firm**, led by **Advocate Nomula Prasanna
 
 ## Verified Links
 
+- **Live Website:** https://nomulalawfirm.in/
+- **XML Sitemap:** https://nomulalawfirm.in/sitemap.xml
 - **GitHub Repository:** https://github.com/VenkatAsrith/advocateprasannakumar
 - **GitHub Actions CI/CD:** https://github.com/VenkatAsrith/advocateprasannakumar/actions
-- **GitHub Pages Live URL (after enabling Pages Source → GitHub Actions):** https://venkatasrith.github.io/advocateprasannakumar/
 - **Instagram:** https://www.instagram.com/nomula_law_firm.hyd?evlk=MTk2ZGM5dWE1NmNneg==
 
 ## Tech Stack

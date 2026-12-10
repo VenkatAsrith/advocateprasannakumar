@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://venkatasrith.github.io/advocateprasannakumar/sitemap.xml
+Sitemap: https://nomulalawfirm.in/sitemap.xml

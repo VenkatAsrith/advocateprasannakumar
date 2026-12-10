@@ -22,7 +22,7 @@ interface PageMeta {
   keywords: string;
 }
 
-const SITE_ORIGIN = 'https://venkatasrith.github.io/advocateprasannakumar';
+const SITE_ORIGIN = 'https://nomulalawfirm.in';
 
 const DEFAULT_KEYWORDS =
   'Nomula Prasanna Kumar, Nomula Prasanna Kumar P, Advocate Nomula Prasanna Kumar, Nomula Law Firm, Nomula Advocate, best advocate near me, advocate near me, best lawyer near me, high court advocate near me, Uppal advocate, Kukatpally court advocate, Rajendranagar court advocate, LB Nagar court advocate, Nampally court advocate, Medchal court advocate, Malkajgiri court advocate, Hyderabad advocate';
