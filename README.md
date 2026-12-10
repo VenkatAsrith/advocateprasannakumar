@@ -7,13 +7,14 @@ Official web platform for **Nomula Law Firm**, led by **Advocate Nomula Prasanna
 - **Live Website:** https://nomulalawfirm.in/
 - **XML Sitemap:** https://nomulalawfirm.in/sitemap.xml
 - **GitHub Repository:** https://github.com/VenkatAsrith/advocateprasannakumar
-- **GitHub Actions CI/CD:** https://github.com/VenkatAsrith/advocateprasannakumar/actions
+- **GitHub Actions CI:** https://github.com/VenkatAsrith/advocateprasannakumar/actions
 - **Instagram:** https://www.instagram.com/nomula_law_firm.hyd?evlk=MTk2ZGM5dWE1NmNneg==
 
 ## Tech Stack
 
 - **Frontend:** React 19, TypeScript, React Router DOM 7, Vite 6
 - **Styling:** Custom editorial Gold, Black & White CSS (`src/styles/style.css`) with `Cormorant Garamond` and `Inter` typography
+- **Hosting:** Cloudflare (Workers Static Assets / Pages) connected to GitHub `main`
 - **SEO & Discovery:** Dynamic per-route `<title>`, `<meta name="description">`, `<meta name="keywords">`, `<link rel="canonical">`, Open Graph, Twitter Card, Schema.org `@graph` (`Person`, `LegalService`, `WebSite`), `public/sitemap.xml` (with `<image:image>` entries), and `public/robots.txt`
 
 ## Project Structure
@@ -23,8 +24,7 @@ advocateprasannakumar/
 ├── .github/
 │   ├── dependabot.yml
 │   └── workflows/
-│       ├── ci.yml          # Typecheck, build, asset check & preview smoke test
-│       └── deploy.yml      # GitHub Pages build & deployment pipeline
+│       └── ci.yml          # Typecheck, build, asset check & preview smoke test
 ├── index.html
 ├── package.json
 ├── tsconfig.json
@@ -78,19 +78,18 @@ npm run typecheck
 npm run build
 ```
 
-## GitHub Actions CI/CD & Deployment Setup
+## Cloudflare Deployment & GitHub Actions CI
 
-1. **CI Workflow (`.github/workflows/ci.yml`)**
-   - Triggers on `push` and `pull_request` to `main` / `master`.
-   - Runs `npm ci`, `npm run typecheck`, `npm run build`, verifies static assets, smoke-tests `vite preview`, and uploads the `dist` artifact.
-
-2. **Deploy Workflow (`.github/workflows/deploy.yml`)**
-   - Triggers automatically on every `push` to `main` / `master` (or manually via **Actions → Deploy to GitHub Pages → Run workflow**).
-   - Builds with the GitHub Pages `base_path`, syncs `dist/sitemap.xml` and `dist/robots.txt` to the live URL, creates per-route `.html` entrypoints and `404.html` for React Router SPA routing, and deploys via `actions/deploy-pages@v4`.
-   - **Required one-time GitHub setting:** Open https://github.com/VenkatAsrith/advocateprasannakumar/settings/pages and under **Build and deployment → Source**, select **GitHub Actions**. Once enabled, every push to `main` deploys automatically to `https://venkatasrith.github.io/advocateprasannakumar/`.
-
-3. **Dependabot (`.github/dependabot.yml`)**
-   - Checks weekly for `npm` and `github-actions` dependency updates.
+- **Cloudflare Build Settings:**
+  - **Build command:** `npm run build`
+  - **Output directory:** `dist`
+  - **Environment variable:** `NODE_VERSION=22`
+  - **SPA Routing:** Ensure **Single-Page Application (`single-page-application`)** handling is enabled for Workers Static Assets (or default SPA fallback on Cloudflare Pages).
+- **GitHub Actions CI (`.github/workflows/ci.yml`):**
+  - Triggers on every `push` and `pull_request` to `main` / `master`.
+  - Runs `npm ci`, `npm run typecheck`, `npm run build`, verifies static assets, smoke-tests `vite preview`, and uploads the `dist` build artifact.
+- **Dependabot (`.github/dependabot.yml`):**
+  - Checks weekly for `npm` and `github-actions` dependency updates.
 
 ## Chamber Contact
 
