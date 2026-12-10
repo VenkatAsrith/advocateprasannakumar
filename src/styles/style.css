@@ -654,10 +654,10 @@ code {
   position: relative;
   aspect-ratio: 3 / 4;
   width: 100%;
-  padding: 0.65rem;
-  background: var(--bg-secondary);
-  border: 1px solid var(--gold-border);
-  border-radius: 14px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -669,8 +669,8 @@ code {
   height: 100%;
   object-fit: cover;
   object-position: 50% 25%;
-  border-radius: 10px;
-  border: 1px solid var(--gold-border);
+  border-radius: 12px;
+  border: none;
   background: var(--bg-primary);
   transition: transform 0.8s var(--ease-editorial);
 }

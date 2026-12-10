@@ -23,34 +23,34 @@ interface PageMeta {
 
 const PAGE_META: Record<string, PageMeta> = {
   '/': {
-    title: 'Nomula Law Firm — Advocate Nomula Prasanna Kumar P | Hyderabad & Telangana',
+    title: 'Nomula Law Firm — Best Advocate Near Me | High Court Advocate Hyderabad & Telangana',
     description:
-      'Nomula Law Firm & Legal Associates led by High Court Advocate Nomula Prasanna Kumar P (LL.B., MCJ) with 10+ years of experience serving High Court for the State of Telangana, Uppal, Hyderabad, Kukatpally, Rajendranagar, LB Nagar, Nampally, Medchal & Malkajgiri Courts.',
+      'Best advocate and legal associates near Uppal, Hyderabad, Kukatpally, Rajendranagar, LB Nagar, Nampally, Medchal & Malkajgiri. Nomula Law Firm led by High Court Advocate Nomula Prasanna Kumar P (LL.B., MCJ), 10+ years experience, NDPS Narcotics Specialist.',
   },
   '/about': {
-    title: 'About Advocate Nomula Prasanna Kumar P — Nomula Law Firm',
+    title: 'About Best High Court Advocate Near Me — Nomula Prasanna Kumar P | Nomula Law Firm',
     description:
-      'Profile of High Court Advocate Nomula Prasanna Kumar P (LL.B., M.C.J.), 10+ years standing, NDPS Narcotics Specialist, and chamber in Uppal, Medchal-Malkajgiri.',
+      'Profile of High Court Advocate Nomula Prasanna Kumar P (LL.B., M.C.J.), 10+ years standing, NDPS Narcotics Specialist, chamber in Uppal, Hyderabad, Telangana.',
   },
   '/practice': {
-    title: 'Areas of Practice — NDPS, Cybercrime, CGST, Customs, CBI | Nomula Law Firm',
+    title: 'Practice Areas — Criminal, NDPS, Cybercrime, CGST, Customs, CBI Lawyer Near Me | Nomula Law Firm',
     description:
-      'Legal practice areas of Nomula Law Firm: NDPS Narcotics Specialist, Constitutional Writs, Criminal Law, Cybercrime, CGST, Customs, CBI Defence, Civil, Family, NI Act, and Endorsements across Hyderabad and Telangana.',
+      'Legal representation near you in Hyderabad and Telangana: NDPS Narcotics Specialist, Constitutional Writs, Criminal Law, Cybercrime, CGST, Customs, CBI Defence, Civil, Family, NI Act, and Endorsements.',
   },
   '/experience': {
-    title: 'Experience & Courts — High Court, Kukatpally, Nampally, LB Nagar | Nomula Law Firm',
+    title: 'Experience & Courts Near Me — High Court, Kukatpally, Nampally, LB Nagar | Nomula Law Firm',
     description:
       '10+ years of litigation before the High Court for the State of Telangana, Nampally, Kukatpally, Rajendranagar, LB Nagar Ranga Reddy, Uppal, Medchal & Malkajgiri Courts.',
   },
   '/media': {
     title: 'Media Archive — Nomula Law Firm',
     description:
-      'Press clippings, publications, and uploaded media from Nomula Law Firm, Uppal, Hyderabad.',
+      'Photographs of the High Court for the State of Telangana and Nomula Law Firm chamber in Uppal, Hyderabad.',
   },
   '/gallery': {
     title: 'Public Activities & Gallery — Nomula Law Firm',
     description:
-      'Public legal awareness, HRPCI Legal Service Cell, R.T.I. Cell initiatives, and @nomula_law_firm.hyd.',
+      'High Court appearances, chamber gallery, and @nomula_law_firm.hyd updates.',
   },
   '/videos': {
     title: 'Videos & Legal Briefings — Nomula Law Firm',
@@ -58,9 +58,9 @@ const PAGE_META: Record<string, PageMeta> = {
       'Recorded legal awareness briefings and public commentary by Advocate Nomula Prasanna Kumar P.',
   },
   '/contact': {
-    title: 'Contact Chamber — Uppal, Hyderabad | Nomula Law Firm',
+    title: 'Contact Advocate Near Uppal, Hyderabad — Nomula Law Firm',
     description:
-      'Contact Nomula Law Firm at Devilal Complex Main Road, Uppal, Medchal-Malkajgiri Dist - 500039. Call 9866769461, 6301142868, 8374389299 or email nomulalawfirm@gmail.com.',
+      'Contact Nomula Law Firm at # 2-3-35/4/A, Beside ICICI Bank, Devilal Complex Main Road, Uppal, Medchal-Malkajgiri Dist - 500039. Call 9866769461, 6301142868, 8374389299 or email nomulalawfirm@gmail.com.',
   },
   '/disclaimer': {
     title: 'Copyright & Disclaimer — Nomula Law Firm',
