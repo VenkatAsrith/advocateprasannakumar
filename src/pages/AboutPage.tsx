@@ -1,5 +1,5 @@
 import { PageNavBar } from '../components/PageNavBar';
-import { ABOUT_NARRATIVES, DOSSIER_ROWS } from '../data/profileData';
+import { ABOUT_NARRATIVES, DOSSIER_ROWS, INSTITUTIONAL_ENGAGEMENT } from '../data/profileData';
 
 export function AboutPage() {
   return (
@@ -22,9 +22,23 @@ export function AboutPage() {
               {DOSSIER_ROWS.map((row) => (
                 <div className="dossier-row" key={row.label}>
                   <span className="dossier-label">{row.label}</span>
-                  <span className="dossier-value">{row.value}</span>
+                  <span className={`dossier-value${row.highlight ? ' dossier-value-name' : ''}`}>
+                    {row.highlight ? (
+                      <>
+                        <strong className="dossier-name-highlight">{row.value}</strong>
+                        {row.note && <span className="dossier-firm-side">· {row.note}</span>}
+                      </>
+                    ) : (
+                      row.value
+                    )}
+                  </span>
                 </div>
               ))}
+            </div>
+
+            <div className="institutional-card">
+              <h2 className="institutional-heading">{INSTITUTIONAL_ENGAGEMENT.heading}</h2>
+              <p className="institutional-body">{INSTITUTIONAL_ENGAGEMENT.body}</p>
             </div>
           </aside>
 

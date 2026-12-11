@@ -4,10 +4,30 @@ import { NAV_ITEMS, SITE_INFO } from '../data/profileData';
 
 interface SiteHeaderProps {
   onOpenDrawer: () => void;
+  onOpenSearch: () => void;
   isDrawerOpen: boolean;
 }
 
-export function SiteHeader({ onOpenDrawer, isDrawerOpen }: SiteHeaderProps) {
+function SearchIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="11" cy="11" r="8" />
+      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+    </svg>
+  );
+}
+
+export function SiteHeader({ onOpenDrawer, onOpenSearch, isDrawerOpen }: SiteHeaderProps) {
   const [scrollPercent, setScrollPercent] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -74,20 +94,32 @@ export function SiteHeader({ onOpenDrawer, isDrawerOpen }: SiteHeaderProps) {
             </ul>
           </nav>
 
-          <button
-            type="button"
-            className="menu-toggle"
-            aria-label="Open navigation menu"
-            aria-expanded={isDrawerOpen}
-            aria-controls="mobile-drawer"
-            onClick={onOpenDrawer}
-          >
-            <span className="menu-toggle-label">Menu</span>
-            <span className="menu-toggle-lines" aria-hidden="true">
-              <span />
-              <span />
-            </span>
-          </button>
+          <div className="header-controls">
+            <button
+              type="button"
+              className="search-toggle"
+              aria-label="Search website"
+              onClick={onOpenSearch}
+            >
+              <SearchIcon />
+              <span className="search-toggle-label">Search</span>
+            </button>
+
+            <button
+              type="button"
+              className="menu-toggle"
+              aria-label="Open navigation menu"
+              aria-expanded={isDrawerOpen}
+              aria-controls="mobile-drawer"
+              onClick={onOpenDrawer}
+            >
+              <span className="menu-toggle-label">Menu</span>
+              <span className="menu-toggle-lines" aria-hidden="true">
+                <span />
+                <span />
+              </span>
+            </button>
+          </div>
         </div>
       </header>
     </>

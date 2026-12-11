@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { MobileDrawer } from './components/MobileDrawer';
+import { SearchModal } from './components/SearchModal';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
 import { HomePage } from './pages/HomePage';
@@ -80,7 +81,7 @@ const PAGE_META: Record<string, PageMeta> = {
   '/contact': {
     title: 'Contact Best Advocates & Associates Near Me — Uppal, Kukatpally, Rajendranagar, Medchal, Malkajgiri | Nomula Law Firm',
     description:
-      'Contact Advocate Nomula Prasanna Kumar P (Prasanna) & Nomula Law Firm offices across Rajendranagar, Uppal, Kukatpally, Medchal & Malkajgiri. WhatsApp +91 9866769461 | 6301142868 | 8374389299.',
+      'Contact Advocate Nomula Prasanna Kumar P (Prasanna) & Nomula Law Firm Head Office (Uppal) and branches in Kukatpally, Rajendranagar, Medchal & Malkajgiri. WhatsApp +91 91823 69461 | 9866769461 | 6301142868 | 8374389299.',
     keywords:
       'best advocates near me, best lawyers near me, best associates near me, Prasanna Kumar advocate contact, Nomula Law Firm Uppal, Nomula Law Firm Kukatpally, advocate near Uppal, advocate near Kukatpally, advocate near Rajendranagar, advocate near Medchal Malkajgiri',
   },
@@ -152,11 +153,25 @@ function RouteFallback() {
 
 function AppShell() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   useEffect(() => {
     document.body.classList.toggle('is-modal-open', isDrawerOpen);
     return () => document.body.classList.remove('is-modal-open');
   }, [isDrawerOpen]);
+
+  useEffect(() => {
+    function handleShortcut(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsDrawerOpen(false);
+        setIsSearchOpen(true);
+      }
+    }
+
+    document.addEventListener('keydown', handleShortcut);
+    return () => document.removeEventListener('keydown', handleShortcut);
+  }, []);
 
   return (
     <div className="app-shell">
@@ -167,11 +182,18 @@ function AppShell() {
       <SiteHeader
         isDrawerOpen={isDrawerOpen}
         onOpenDrawer={() => setIsDrawerOpen(true)}
+        onOpenSearch={() => setIsSearchOpen(true)}
       />
 
       <MobileDrawer
         isOpen={isDrawerOpen}
         onClose={() => setIsDrawerOpen(false)}
+        onOpenSearch={() => setIsSearchOpen(true)}
+      />
+
+      <SearchModal
+        isOpen={isSearchOpen}
+        onClose={() => setIsSearchOpen(false)}
       />
 
       <main className="app-main" id="main-content">

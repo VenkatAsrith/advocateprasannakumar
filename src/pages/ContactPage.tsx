@@ -2,8 +2,6 @@ import { useState } from 'react';
 import { PageNavBar } from '../components/PageNavBar';
 import { SITE_INFO } from '../data/profileData';
 
-const WHATSAPP_NUMBER = '919866769461';
-
 function WhatsAppIcon() {
   return (
     <svg
@@ -18,6 +16,24 @@ function WhatsAppIcon() {
   );
 }
 
+function NavigateIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <polygon points="3 11 22 2 13 21 11 13 3 11" />
+    </svg>
+  );
+}
+
 export function ContactPage() {
   const [topic, setTopic] = useState('General Legal Inquiry');
   const [note, setNote] = useState('');
@@ -27,7 +43,7 @@ export function ContactPage() {
     ? `Hello Nomula Law Firm, I would like to connect regarding ${topic}. ${trimmedNote}`
     : `Hello Nomula Law Firm, I would like to connect regarding ${topic}.`;
 
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappText)}`;
+  const whatsappUrl = `https://wa.me/${SITE_INFO.whatsappNumber}?text=${encodeURIComponent(whatsappText)}`;
 
   return (
     <section className="section section-muted page-section page-fade" aria-labelledby="contact-heading">
@@ -57,19 +73,43 @@ export function ContactPage() {
                 <dd>{SITE_INFO.officeLocations.join(' · ')}</dd>
               </div>
               <div className="contact-row">
-                <dt>Uppal Office</dt>
-                <dd>{SITE_INFO.officeAddress}</dd>
+                <dt>Head Office — Uppal</dt>
+                <dd>
+                  <p>{SITE_INFO.officeAddress}</p>
+                  <a
+                    href={SITE_INFO.uppalMapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-map-link"
+                  >
+                    Navigate to Uppal Head Office &#8599;
+                  </a>
+                </dd>
               </div>
               <div className="contact-row">
                 <dt>Kukatpally Office</dt>
-                <dd>{SITE_INFO.kukatpallyAddress}</dd>
+                <dd>
+                  <p>{SITE_INFO.kukatpallyAddress}</p>
+                  <a
+                    href={SITE_INFO.kukatpallyMapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-map-link"
+                  >
+                    Navigate to Kukatpally Branch &#8599;
+                  </a>
+                </dd>
               </div>
               <div className="contact-row">
-                <dt>Cell / Telephone</dt>
+                <dt>Mobile / Cell / Telephone</dt>
                 <dd className="contact-phones">
-                  {SITE_INFO.phones.map((phone) => (
-                    <a key={phone} href={`tel:+91${phone}`}>
-                      {phone}
+                  {SITE_INFO.phones.map((phone, idx) => (
+                    <a
+                      key={phone}
+                      href={`tel:+91${phone.replace(/\s+/g, '')}`}
+                      className={idx === 0 ? 'primary-phone-link' : undefined}
+                    >
+                      {idx === 0 ? `${phone} (Main)` : phone}
                     </a>
                   ))}
                 </dd>
@@ -104,7 +144,7 @@ export function ContactPage() {
               />
               <div>
                 <p className="contact-seal-title">{SITE_INFO.firmName}</p>
-                <p className="contact-seal-sub">Advocates &amp; Legal Counsel · Uppal, Medchal-Malkajgiri</p>
+                <p className="contact-seal-sub">Advocates &amp; Legal Counsel · Head Office: Uppal, Medchal-Malkajgiri</p>
               </div>
             </div>
           </div>
@@ -116,7 +156,7 @@ export function ContactPage() {
               </span>
               <div>
                 <h2 className="form-heading">WhatsApp Enquiry</h2>
-                <p className="whatsapp-number-label">+91 9866769461</p>
+                <p className="whatsapp-number-label">{SITE_INFO.whatsappDisplay} (Main Contact)</p>
               </div>
             </div>
 
@@ -169,6 +209,78 @@ export function ContactPage() {
             </div>
           </div>
         </div>
+
+        <section className="navigate-section" aria-labelledby="navigate-heading">
+          <div className="navigate-header">
+            <p className="section-index">CHAMBER NAVIGATION</p>
+            <h2 className="narrative-heading" id="navigate-heading">
+              Navigate to Our Offices
+            </h2>
+          </div>
+
+          <div className="navigate-grid">
+            <article className="navigate-card navigate-card-head">
+              <div className="navigate-card-top">
+                <span className="practice-badge">Head Office</span>
+                <span className="navigate-district">Uppal · 500039</span>
+              </div>
+              <h3 className="practice-title">Uppal Main Chamber</h3>
+              <p className="navigate-address">{SITE_INFO.officeAddress}</p>
+              <div className="navigate-actions">
+                <a
+                  href={SITE_INFO.uppalMapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary btn-sm"
+                >
+                  <NavigateIcon />
+                  <span>Navigate to Uppal</span>
+                </a>
+                <a
+                  href="tel:+919182369461"
+                  className="btn btn-outline btn-sm"
+                >
+                  Call 91823 69461
+                </a>
+              </div>
+            </article>
+
+            <article className="navigate-card">
+              <div className="navigate-card-top">
+                <span className="navigate-tag">Branch Office</span>
+                <span className="navigate-district">Kukatpally · 500072</span>
+              </div>
+              <h3 className="practice-title">Kukatpally Chamber</h3>
+              <p className="navigate-address">{SITE_INFO.kukatpallyAddress}</p>
+              <div className="navigate-actions">
+                <a
+                  href={SITE_INFO.kukatpallyMapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline btn-sm"
+                >
+                  <NavigateIcon />
+                  <span>Navigate to Kukatpally</span>
+                </a>
+              </div>
+            </article>
+
+            <article className="navigate-card">
+              <div className="navigate-card-top">
+                <span className="navigate-tag">Regional Coverage</span>
+                <span className="navigate-district">Telangana Courts</span>
+              </div>
+              <h3 className="practice-title">Branch Chambers &amp; Forums</h3>
+              <ul className="navigate-branch-list">
+                {SITE_INFO.branchChambers.map((branch) => (
+                  <li key={branch.name}>
+                    <strong>{branch.name}:</strong> {branch.area}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </div>
+        </section>
 
         <PageNavBar
           prev={{ label: 'Videos & Briefings', path: '/videos' }}

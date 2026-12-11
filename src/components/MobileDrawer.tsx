@@ -5,9 +5,10 @@ import { NAV_ITEMS, SITE_INFO } from '../data/profileData';
 interface MobileDrawerProps {
   isOpen: boolean;
   onClose: () => void;
+  onOpenSearch: () => void;
 }
 
-export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
+export function MobileDrawer({ isOpen, onClose, onOpenSearch }: MobileDrawerProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -36,15 +37,27 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
       <div className="mobile-drawer-inner">
         <div className="mobile-drawer-header">
           <span className="drawer-kicker">INDEX</span>
-          <button
-            ref={closeButtonRef}
-            type="button"
-            className="drawer-close"
-            aria-label="Close navigation menu"
-            onClick={onClose}
-          >
-            Close &times;
-          </button>
+          <div className="drawer-header-actions">
+            <button
+              type="button"
+              className="drawer-search-btn"
+              onClick={() => {
+                onClose();
+                onOpenSearch();
+              }}
+            >
+              Search
+            </button>
+            <button
+              ref={closeButtonRef}
+              type="button"
+              className="drawer-close"
+              aria-label="Close navigation menu"
+              onClick={onClose}
+            >
+              Close &times;
+            </button>
+          </div>
         </div>
 
         <nav aria-label="Mobile Navigation Links">

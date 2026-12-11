@@ -26,7 +26,7 @@ export function HomePage() {
             </div>
 
             <p className="hero-intro hero-animate" data-delay="3">
-              Practising with 10+ years of experience before the High Court for the State of Telangana and District &amp; Sessions Courts across Hyderabad, Uppal, Kukatpally, Rajendranagar, LB Nagar, Nampally, Medchal, and Malkajgiri. NDPS (Narcotics) Specialist handling criminal, cybercrime, CGST, customs, CBI, and civil litigation.
+              Established with a vision to deliver practical legal solutions, we are a team of dedicated legal professionals committed to providing comprehensive, pragmatic, and result-oriented counsel to multinational corporations, start-ups, individual entrepreneurs, and family businesses. Practising with 10+ years of experience before the High Court for the State of Telangana and District &amp; Sessions Courts across Hyderabad, Uppal, Kukatpally, Rajendranagar, LB Nagar, Nampally, Medchal, and Malkajgiri—with specialist focus in NDPS (Narcotics), criminal, cybercrime, CGST, customs, CBI, and civil litigation.
             </p>
 
             <div className="hero-actions hero-animate" data-delay="4">
@@ -41,7 +41,7 @@ export function HomePage() {
             <dl className="hero-facts hero-facts-grid hero-animate" data-delay="5">
               <div className="hero-fact-item">
                 <dt>Experience &amp; Focus</dt>
-                <dd>10+ Years · NDPS (Narcotics) Specialist</dd>
+                <dd>5,000+ Cases Solved · 10+ Years · NDPS (Narcotics) Specialist</dd>
               </div>
               <div className="hero-fact-item">
                 <dt>Primary Forum</dt>

@@ -56,9 +56,9 @@ export function SitemapPage() {
             <h2 className="narrative-heading">Practice Areas — {SITE_INFO.firmName}</h2>
             <ul className="sitemap-list">
               {PRACTICE_AREAS.map((area) => (
-                <li key={area.number}>
-                  <Link to="/practice" className="sitemap-link">
-                    <span>{area.number}</span> {area.title}
+                <li key={area.id}>
+                  <Link to={`/practice?open=${area.id}`} className="sitemap-link">
+                    <span>&sect;</span> {area.title}
                   </Link>
                 </li>
               ))}

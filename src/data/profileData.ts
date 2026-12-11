@@ -9,6 +9,8 @@ export interface NavItem {
 export interface DossierRow {
   label: string;
   value: string;
+  note?: string;
+  highlight?: boolean;
 }
 
 export interface NarrativeBlock {
@@ -16,8 +18,23 @@ export interface NarrativeBlock {
   body: string;
 }
 
+export type PracticeIconKey =
+  | 'ndps'
+  | 'constitutional'
+  | 'criminal'
+  | 'cybercrime'
+  | 'cgst'
+  | 'customs'
+  | 'cbi'
+  | 'civil'
+  | 'family'
+  | 'finance'
+  | 'endorsements'
+  | 'statutory';
+
 export interface PracticeArea {
-  number: string;
+  id: string;
+  icon: PracticeIconKey;
   title: string;
   badge?: string;
   description: string;
@@ -27,6 +44,8 @@ export interface PracticeArea {
 }
 
 export interface ExperienceItem {
+  id: string;
+  pointLabel: string;
   tag: string;
   title: string;
   text: string;
@@ -105,12 +124,32 @@ export const SITE_INFO = {
   instagramHandle: '@nomula_law_firm.hyd',
   instagramUrl: 'https://www.instagram.com/nomula_law_firm.hyd?evlk=MTk2ZGM5dWE1NmNneg==',
   email: 'nomulalawfirm@gmail.com',
-  phones: ['9866769461', '6301142868', '8374389299'],
+  phones: ['91823 69461', '9866769461', '6301142868', '8374389299'],
+  whatsappNumber: '919182369461',
+  whatsappDisplay: '+91 91823 69461',
   officeAddress:
     '# 2-3-35/4/A, Beside ICICI Bank, Devilal Complex Main Road, Uppal, Medchal-Malkajgiri Dist - 500039',
+  uppalMapUrl:
+    'https://www.google.com/maps/search/?api=1&query=2-3-35%2F4%2FA%2C+Beside+ICICI+Bank%2C+Devilal+Complex+Main+Road%2C+Uppal%2C+Medchal-Malkajgiri+Dist%2C+Telangana+500039',
   kukatpallyAddress:
     'H No. 12-8-83/972/8/B, Ambedkar Nagar, Bhagya Nagar Colony, Khaitlapur (V), Kukatpally (M), Medchal-Malkajgiri Dist, TS - 500072',
-  officeLocations: ['Rajendranagar', 'Uppal', 'Kukatpally', 'Medchal', 'Malkajgiri'],
+  kukatpallyMapUrl:
+    'https://www.google.com/maps/search/?api=1&query=12-8-83%2F972%2F8%2FB%2C+Ambedkar+Nagar%2C+Bhagya+Nagar+Colony%2C+Khaitlapur%2C+Kukatpally%2C+Medchal-Malkajgiri%2C+Telangana+500072',
+  officeLocations: ['Uppal (Head Office)', 'Kukatpally', 'Rajendranagar', 'Medchal', 'Malkajgiri'],
+  branchChambers: [
+    {
+      name: 'Rajendranagar Chamber',
+      area: 'Rajendranagar Courts Jurisdiction, Telangana',
+    },
+    {
+      name: 'Medchal Chamber',
+      area: 'Medchal District & Trial Courts, Telangana',
+    },
+    {
+      name: 'Malkajgiri Chamber',
+      area: 'Malkajgiri Courts Jurisdiction, Telangana',
+    },
+  ],
   location:
     'Telangana & Supreme Court of India (High Court, Uppal, Hyderabad, Kukatpally, Rajendranagar, LB Nagar, Nampally, Medchal & Malkajgiri Courts)',
 };
@@ -179,8 +218,12 @@ export const HOME_OVERVIEW_LINKS = [
 ];
 
 export const DOSSIER_ROWS: DossierRow[] = [
-  { label: 'Law Firm', value: 'Nomula Law Firm' },
-  { label: 'Full Name', value: 'Nomula Prasanna Kumar P' },
+  {
+    label: 'Name',
+    value: 'Nomula Prasanna Kumar P',
+    note: 'Nomula Law Firm',
+    highlight: true,
+  },
   { label: 'Qualifications', value: 'LL.B., M.C.J. (Communication & Journalism)' },
   { label: 'Designation', value: 'High Court Advocate · 10+ Years of Experience' },
   { label: 'Core Specialization', value: 'NDPS (Narcotics) Specialist · Criminal, CBI, Cybercrime, CGST & Customs' },
@@ -194,19 +237,24 @@ export const DOSSIER_ROWS: DossierRow[] = [
     value: 'Bar Association, Ranga Reddy District Court (LB Nagar)',
   },
   {
-    label: 'Institutional Office',
-    value: 'Advisor, Legal Service Cell & Chairman, R.T.I. Cell — HRPCI Telangana',
-  },
-  {
     label: 'Chamber Office',
     value: '# 2-3-35/4/A, Beside ICICI Bank, Devilal Complex Main Road, Uppal, Medchal-Malkajgiri Dist - 500039',
   },
 ];
 
+export const INSTITUTIONAL_ENGAGEMENT: NarrativeBlock = {
+  heading: 'Institutional Engagement & Public Interest',
+  body: 'Alongside active court representation, he serves with the Human Rights Protection Council of India (HRPCI) as Advisor, Legal Service Cell and Chairman, R.T.I. Cell for the Telangana State chapter, advancing statutory transparency, Right to Information awareness, and citizen legal literacy.',
+};
+
 export const ABOUT_NARRATIVES: NarrativeBlock[] = [
   {
-    heading: 'Professional Introduction',
-    body: 'Advocate Nomula Prasanna Kumar P leads Nomula Law Firm with over 10+ years of standing at the Bar across constitutional, criminal, narcotics (NDPS), white-collar, tax, and civil forums in Telangana. His practice combines meticulous case preparation, statutory precision, and resolute courtroom advocacy.',
+    heading: 'Vision & Practical Legal Solutions',
+    body: 'Established with a vision to deliver practical legal solutions, we are a team of dedicated legal professionals committed to providing comprehensive, pragmatic, and result-oriented advice to our clients—ranging from multinational corporations and start-ups to individual entrepreneurs and family businesses.',
+  },
+  {
+    heading: 'Professional Standing',
+    body: 'Led by Advocate Nomula Prasanna Kumar P, the practice brings over 10+ years of standing at the Bar with 5,000+ cases resolved across constitutional, criminal, narcotics (NDPS), white-collar, tax, and civil forums in Telangana—combining meticulous preparation, statutory precision, and resolute courtroom advocacy.',
   },
   {
     heading: 'Educational Background',
@@ -214,17 +262,14 @@ export const ABOUT_NARRATIVES: NarrativeBlock[] = [
   },
   {
     heading: 'Legal Career & Judicial Forums',
-    body: 'Over more than a decade of active litigation, he and his legal associates have appeared regularly before the High Court for the State of Telangana at Hyderabad, as well as Trial, Magistrate, and Sessions forums across Uppal, Kukatpally, Rajendranagar, LB Nagar (Ranga Reddy District Courts), Nampally, Medchal, and Malkajgiri.',
-  },
-  {
-    heading: 'Institutional Engagement & Public Interest',
-    body: 'Alongside active court representation, he serves with the Human Rights Protection Council of India (HRPCI) as Advisor, Legal Service Cell and Chairman, R.T.I. Cell for the Telangana State chapter, advancing statutory transparency, Right to Information awareness, and citizen legal literacy.',
+    body: 'Over more than a decade of active litigation, he and his legal associates have appeared regularly before the Supreme Court of India and the High Court for the State of Telangana at Hyderabad, as well as Trial, Magistrate, and Sessions forums across Uppal, Kukatpally, Rajendranagar, LB Nagar (Ranga Reddy District Courts), Nampally, Medchal, and Malkajgiri.',
   },
 ];
 
 export const PRACTICE_AREAS: PracticeArea[] = [
   {
-    number: '01',
+    id: 'ndps-narcotics',
+    icon: 'ndps',
     title: 'NDPS & Narcotics Law',
     badge: 'Specialist',
     description:
@@ -234,7 +279,8 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     imageAlt: 'NDPS and Narcotics Law representation',
   },
   {
-    number: '02',
+    id: 'constitutional-writ',
+    icon: 'constitutional',
     title: 'Constitutional & Writ Litigation',
     description:
       'Writ petitions, habeas corpus, mandamus, and public-law proceedings invoked under Articles 226 and 227 before the High Court for the State of Telangana.',
@@ -243,7 +289,8 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     imageAlt: 'Constitutional and Writ Litigation at the High Court',
   },
   {
-    number: '03',
+    id: 'criminal-law',
+    icon: 'criminal',
     title: 'Criminal Law & Procedure',
     description:
       'Comprehensive representation in criminal petitions, anticipatory and regular bail, quash petitions, criminal appeals, and Sessions trials across Telangana courts.',
@@ -252,7 +299,8 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     imageAlt: 'Criminal Law and Sessions Court advocacy',
   },
   {
-    number: '04',
+    id: 'cybercrime-digital',
+    icon: 'cybercrime',
     title: 'Cybercrime & Digital Offences',
     description:
       'Legal representation and defence in cybercrime investigations, online financial fraud, frozen bank accounts, electronic evidence, and Information Technology Act prosecutions.',
@@ -261,7 +309,8 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     imageAlt: 'Cybercrime and Information Technology law',
   },
   {
-    number: '05',
+    id: 'cgst-indirect-tax',
+    icon: 'cgst',
     title: 'CGST Cases & Indirect Tax',
     description:
       'Representation in Central Goods and Services Tax proceedings, show-cause notices, adjudication replies, summons, arrest/bail matters, and appellate tax disputes.',
@@ -270,7 +319,8 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     imageAlt: 'CGST Cases and Indirect Tax Litigation',
   },
   {
-    number: '06',
+    id: 'customs-trade',
+    icon: 'customs',
     title: 'Customs & Trade Enforcement',
     description:
       'Defence and adjudication representation in customs seizures, confiscation proceedings, DRI inquiries, and statutory appeals under the Customs framework.',
@@ -279,7 +329,8 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     imageAlt: 'Customs Law and trade enforcement',
   },
   {
-    number: '07',
+    id: 'cbi-special-court',
+    icon: 'cbi',
     title: 'CBI & Special Court Defence',
     description:
       'Criminal defence and trial advocacy in Central Bureau of Investigation prosecutions, economic offences, and anti-corruption proceedings before Special CBI Courts.',
@@ -288,7 +339,8 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     imageAlt: 'CBI and Special Court defence',
   },
   {
-    number: '08',
+    id: 'civil-specific-relief',
+    icon: 'civil',
     title: 'Civil & Specific Relief',
     description:
       'Civil suits, title and injunction matters, recovery proceedings, and equitable remedies before civil and district courts.',
@@ -297,7 +349,8 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     imageAlt: 'Civil and Specific Relief litigation',
   },
   {
-    number: '09',
+    id: 'family-matrimonial',
+    icon: 'family',
     title: 'Family & Matrimonial Law',
     description:
       'Proceedings before Family Courts and Magistrate forums involving matrimonial reliefs, custody, maintenance, and statutory domestic protections.',
@@ -306,7 +359,8 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     imageAlt: 'Family and Matrimonial Law representation',
   },
   {
-    number: '10',
+    id: 'negotiable-instruments',
+    icon: 'finance',
     title: 'Negotiable Instruments & Financial Law',
     description:
       'Statutory complaints, defence, compounding, and appellate proceedings arising under Section 138 and allied provisions of the Negotiable Instruments framework.',
@@ -315,7 +369,8 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     imageAlt: 'Negotiable Instruments and financial disputes',
   },
   {
-    number: '11',
+    id: 'endorsements-documentation',
+    icon: 'endorsements',
     title: 'Endorsements & Legal Documentation',
     description:
       'Legal endorsements, statutory attestations, title scrutiny, legal opinions, affidavits, and formal documentation for individuals and commercial entities.',
@@ -324,7 +379,8 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     imageAlt: 'Legal Endorsements and formal documentation',
   },
   {
-    number: '12',
+    id: 'special-statutory',
+    icon: 'statutory',
     title: 'Special Statutory Matters',
     description:
       'Representation under specialized Central enactments before designated special courts, motor accident tribunals, and statutory forums in Telangana.',
@@ -366,36 +422,43 @@ export const COURT_FORUMS: CourtForumItem[] = [
 
 export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
+    id: 'supreme-court',
+    pointLabel: 'Supreme Court Appellate & SLP Practice',
     tag: 'Appellate Forum',
     title: 'Supreme Court of India, New Delhi',
     text: 'Handling Special Leave Petitions (SLPs), appellate briefs, and statutory matters taken up before the Supreme Court of India.',
   },
   {
+    id: 'high-court-telangana',
+    pointLabel: '10+ Years at High Court of Telangana',
     tag: '10+ Years Standing',
     title: 'High Court for the State of Telangana, Hyderabad',
     text: 'Over 10+ years of active litigation experience before the High Court for the State of Telangana in constitutional writ petitions, criminal quash and bail matters, NDPS appeals, CBI, Cybercrime, CGST, and Customs proceedings.',
   },
   {
+    id: 'ndps-special-enforcement',
+    pointLabel: 'NDPS, CBI, Customs, CGST & Cybercrime Defence',
     tag: 'Specialist Practice',
     title: 'NDPS (Narcotics) & Special Enforcement Defence',
     text: 'Dedicated specialist in NDPS Act litigation alongside representation in CBI, Customs, CGST, and Cybercrime cases across Special Courts and appellate forums.',
   },
   {
+    id: 'trial-sessions-forums',
+    pointLabel: 'Trial, District & Sessions Court Representation',
     tag: 'Trial & Sessions Forums',
     title: 'Nampally, Kukatpally, Rajendranagar, LB Nagar, Medchal & Malkajgiri Courts',
     text: 'Extensive trial and sessions appearances across Kukatpally Court, Nampally Metropolitan Sessions & Criminal Courts, Rajendranagar Court, LB Nagar Ranga Reddy District Courts, Uppal, Medchal, and Malkajgiri courts handling criminal, civil, NI Act, and family matters.',
   },
   {
+    id: 'qualifications',
+    pointLabel: 'LL.B. & M.C.J. Academic Credentials',
     tag: 'Qualifications',
     title: 'LL.B. & M.C.J. (Communication & Journalism)',
     text: 'Bachelor of Laws (LL.B.) combined with Master of Communication and Journalism (M.C.J.), uniting statutory expertise with disciplined advocacy and communication.',
   },
   {
-    tag: 'Bar Association',
-    title: 'Bar Association Ranga Reddy District Court (LB Nagar)',
-    text: 'Member of the Bar Association at Ranga Reddy District Court, LB Nagar, actively practising across district and sessions forums.',
-  },
-  {
+    id: 'institutional-service',
+    pointLabel: 'HRPCI & R.T.I. Cell Institutional Service',
     tag: 'Institutional Service',
     title: 'Human Rights Protection Council of India (HRPCI) — Telangana State',
     text: 'Serving on the Telangana State leadership roster as Advisor, Legal Service Cell and Chairman, R.T.I. Cell, supporting legal awareness and public Right to Information initiatives.',
