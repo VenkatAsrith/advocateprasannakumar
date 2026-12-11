@@ -6,13 +6,6 @@ export interface NavItem {
   isCta?: boolean;
 }
 
-export interface DossierRow {
-  label: string;
-  value: string;
-  note?: string;
-  highlight?: boolean;
-}
-
 export interface NarrativeBlock {
   heading: string;
   body: string;
@@ -184,22 +177,6 @@ export const HOME_OVERVIEW_LINKS = [
     title: 'Videos & Briefings',
     description: 'Video briefings and legal awareness recordings from Nomula Law Firm.',
     path: '/videos',
-  },
-];
-
-export const DOSSIER_ROWS: DossierRow[] = [
-  {
-    label: 'Name',
-    value: 'Nomula Prasanna Kumar P',
-    note: 'Nomula Law Firm',
-    highlight: true,
-  },
-  { label: 'Qualifications', value: 'LL.B., M.C.J. (Communication & Journalism)' },
-  { label: 'Designation', value: 'High Court Advocate · More Than a Decade of Experience' },
-  {
-    label: 'Primary Courts',
-    value:
-      'High Court for the State of Telangana; Hyderabad, Uppal, Kukatpally, Rajendranagar, LB Nagar, Nampally, Medchal & Malkajgiri Courts',
   },
 ];
 

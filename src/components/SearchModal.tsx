@@ -4,7 +4,6 @@ import { useNavigate } from 'react-router-dom';
 import {
   COURT_FORUMS,
   DEVELOPERS,
-  DOSSIER_ROWS,
   EXPERIENCE_ITEMS,
   MEDIA_FILES,
   PRACTICE_AREAS,
@@ -46,10 +45,10 @@ function buildSearchIndex(): SearchEntry[] {
     {
       id: 'page-about',
       category: 'Biography',
-      title: 'About the Advocate & HRPCI Public Interest',
+      title: 'About the Advocate — Nomula Prasanna Kumar P',
       snippet:
-        'Vision & practical legal solutions, LL.B. & M.C.J. qualifications, Bar Association Ranga Reddy District Court (LB Nagar), HRPCI Advisor & Chairman R.T.I. Cell.',
-      keywords: DOSSIER_ROWS.map((r) => `${r.label} ${r.value}`).join(' ') + ' about biography hrpci rti llb mcj',
+        'Vision & practical legal solutions, LL.B. & M.C.J. qualifications, more than a decade at High Court Telangana & District Courts.',
+      keywords: 'about biography nomula prasanna kumar llb mcj high court advocate telangana 5000 cases decade',
       path: '/about',
     },
     {

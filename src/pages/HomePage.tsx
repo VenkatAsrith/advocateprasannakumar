@@ -41,7 +41,7 @@ export function HomePage() {
             <dl className="hero-facts hero-facts-grid hero-animate" data-delay="5">
               <div className="hero-fact-item">
                 <dt>Experience &amp; Focus</dt>
-                <dd>5,000+ Cases Solved · More Than a Decade · NDPS (Narcotics)</dd>
+                <dd>5,000+ Cases Solved · More Than a Decade</dd>
               </div>
               <div className="hero-fact-item">
                 <dt>Primary Forum</dt>
