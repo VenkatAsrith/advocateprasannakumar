@@ -1,20 +1,21 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { MobileDrawer } from './components/MobileDrawer';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
-import { AboutPage } from './pages/AboutPage';
-import { ContactPage } from './pages/ContactPage';
-import { DevelopersPage } from './pages/DevelopersPage';
-import { DisclaimerPage } from './pages/DisclaimerPage';
-import { ExperiencePage } from './pages/ExperiencePage';
-import { GalleryPage } from './pages/GalleryPage';
 import { HomePage } from './pages/HomePage';
-import { NotFoundPage } from './pages/NotFoundPage';
-import { PracticePage } from './pages/PracticePage';
-import { RecordsPage } from './pages/RecordsPage';
-import { SitemapPage } from './pages/SitemapPage';
-import { VideosPage } from './pages/VideosPage';
+
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const PracticePage = lazy(() => import('./pages/PracticePage').then((m) => ({ default: m.PracticePage })));
+const ExperiencePage = lazy(() => import('./pages/ExperiencePage').then((m) => ({ default: m.ExperiencePage })));
+const RecordsPage = lazy(() => import('./pages/RecordsPage').then((m) => ({ default: m.RecordsPage })));
+const GalleryPage = lazy(() => import('./pages/GalleryPage').then((m) => ({ default: m.GalleryPage })));
+const VideosPage = lazy(() => import('./pages/VideosPage').then((m) => ({ default: m.VideosPage })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+const DisclaimerPage = lazy(() => import('./pages/DisclaimerPage').then((m) => ({ default: m.DisclaimerPage })));
+const DevelopersPage = lazy(() => import('./pages/DevelopersPage').then((m) => ({ default: m.DevelopersPage })));
+const SitemapPage = lazy(() => import('./pages/SitemapPage').then((m) => ({ default: m.SitemapPage })));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 
 interface PageMeta {
   title: string;
@@ -25,38 +26,38 @@ interface PageMeta {
 const SITE_ORIGIN = 'https://nomulalawfirm.in';
 
 const DEFAULT_KEYWORDS =
-  'Nomula Prasanna Kumar, Nomula Prasanna Kumar P, Advocate Nomula Prasanna Kumar, Nomula Law Firm, Nomula Advocate, best advocate near me, advocate near me, best lawyer near me, high court advocate near me, Uppal advocate, Kukatpally court advocate, Rajendranagar court advocate, LB Nagar court advocate, Nampally court advocate, Medchal court advocate, Malkajgiri court advocate, Hyderabad advocate';
+  'Nomula Prasanna Kumar, Nomula Prasanna Kumar P, Advocate Nomula Prasanna Kumar, Advocate Prasanna, Prasanna Kumar Advocate, Nomula Law Firm, best advocates, best lawyers, best associates near me, best advocates near me, best lawyers near me, best legal associates near me, Uppal advocate, Kukatpally court advocate, Rajendranagar court advocate, LB Nagar court advocate, Nampally court advocate, Medchal court advocate, Malkajgiri court advocate, Hyderabad advocate';
 
 const PAGE_META: Record<string, PageMeta> = {
   '/': {
-    title: 'Advocate Nomula Prasanna Kumar P | Nomula Law Firm — High Court Advocate, Hyderabad & Telangana',
+    title: 'Advocate Nomula Prasanna Kumar P | Best Advocates, Best Lawyers & Associates Near Me | Hyderabad & Telangana',
     description:
-      'Advocate Nomula Prasanna Kumar P (LL.B., M.C.J.) — Nomula Law Firm. High Court Advocate with 10+ years of experience serving the High Court for the State of Telangana, Uppal, Hyderabad, Kukatpally, Rajendranagar, LB Nagar, Nampally, Medchal & Malkajgiri Courts. NDPS Narcotics Specialist.',
+      'Advocate Nomula Prasanna Kumar P (Prasanna Kumar, LL.B., M.C.J.) — Nomula Law Firm. Among the best advocates, best lawyers & best associates near Uppal, Hyderabad, Kukatpally, Rajendranagar, LB Nagar, Nampally, Medchal & Malkajgiri. Supreme Court, High Court Telangana & District Courts.',
     keywords: DEFAULT_KEYWORDS,
   },
   '/about': {
-    title: 'About Advocate Nomula Prasanna Kumar P | Nomula Law Firm — Hyderabad & Telangana',
+    title: 'About Advocate Nomula Prasanna Kumar P (Prasanna) | Best Advocates & Lawyers Near Me — Nomula Law Firm',
     description:
-      'Profile of Advocate Nomula Prasanna Kumar P (LL.B., M.C.J.), founder of Nomula Law Firm, 10+ years standing at the High Court for the State of Telangana, NDPS Narcotics Specialist, Uppal chamber.',
+      'Profile of Advocate Nomula Prasanna Kumar P (Prasanna Kumar, LL.B., M.C.J.), founder of Nomula Law Firm, 10+ years standing at High Court Telangana, NDPS Narcotics Specialist, Uppal & Kukatpally chambers.',
     keywords:
-      'Nomula Prasanna Kumar, Nomula Prasanna Kumar P, Advocate Nomula Prasanna Kumar, LL.B. MCJ advocate, High Court advocate Telangana, NDPS specialist Hyderabad, best advocate near me',
+      'Nomula Prasanna Kumar, Nomula Prasanna Kumar P, Advocate Prasanna, Prasanna Kumar lawyer, best advocates near me, best lawyers near me, best associates near me, High Court advocate Telangana, NDPS specialist Hyderabad',
   },
   '/practice': {
-    title: 'Areas of Practice — Nomula Prasanna Kumar P | NDPS, Cybercrime, CGST, Customs, CBI | Nomula Law Firm',
+    title: 'Areas of Practice — Nomula Prasanna Kumar P | Best Lawyers & Associates Near Me | NDPS, Cybercrime, CGST, Customs, CBI',
     description:
-      'Practice domains of Advocate Nomula Prasanna Kumar P & Nomula Law Firm: NDPS Narcotics Specialist, Constitutional Writs, Criminal Law, Cybercrime, CGST, Customs, CBI Defence, Civil, Family, NI Act & Legal Endorsements.',
+      'Best legal associates & advocates near Hyderabad, Uppal, Kukatpally, Rajendranagar, LB Nagar, Nampally, Medchal & Malkajgiri: NDPS Narcotics Specialist, Constitutional Writs, Criminal Law, Cybercrime, CGST, Customs, CBI, Civil, Family, NI Act & Endorsements.',
     keywords:
-      'Nomula Prasanna Kumar P practice areas, NDPS advocate near me, cybercrime lawyer near me, CGST advocate Hyderabad, customs advocate Telangana, CBI defence advocate Hyderabad, criminal lawyer near me, legal endorsements Uppal',
+      'best advocates, best lawyers, best associates near me, Prasanna Kumar practice areas, NDPS advocate near me, cybercrime lawyer near me, CGST advocate Hyderabad, customs advocate Telangana, CBI defence advocate Hyderabad, criminal lawyer near me, legal endorsements Uppal',
   },
   '/experience': {
-    title: 'Experience & Courts — Advocate Nomula Prasanna Kumar P | High Court, Kukatpally, Nampally, LB Nagar',
+    title: 'Courts & Experience — Advocate Nomula Prasanna Kumar P | Supreme Court, High Court, Kukatpally, Rajendranagar, Uppal, Medchal & Malkajgiri',
     description:
-      '10+ years of litigation by Advocate Nomula Prasanna Kumar P before the High Court for the State of Telangana, Nampally, Kukatpally, Rajendranagar, LB Nagar Ranga Reddy, Uppal, Medchal & Malkajgiri Courts.',
+      '10+ years of litigation by Advocate Nomula Prasanna Kumar P (Prasanna) before Supreme Court of India, High Court for the State of Telangana, Rajendranagar, Uppal, Kukatpally, Medchal, Malkajgiri, LB Nagar & Nampally Courts.',
     keywords:
-      'Nomula Prasanna Kumar P experience, High Court for the State of Telangana advocate, Kukatpally court advocate, Nampally criminal court advocate, LB Nagar Ranga Reddy court advocate, Rajendranagar court advocate, Medchal Malkajgiri advocate',
+      'Nomula Prasanna Kumar P experience, best advocates in Hyderabad, best lawyers near me, Supreme Court advocate, High Court Telangana advocate, Kukatpally court advocate, Rajendranagar court advocate, Uppal court advocate, Medchal Malkajgiri advocate, Nampally LB Nagar court advocate',
   },
   '/media': {
-    title: 'Media Archive — Advocate Nomula Prasanna Kumar P | Nomula Law Firm',
+    title: 'Media Archive — Advocate Nomula Prasanna Kumar P | Nomula Law Firm Hyderabad & Uppal',
     description:
       'Photographs of Advocate Nomula Prasanna Kumar P at the High Court for the State of Telangana and the Nomula Law Firm chamber in Uppal, Hyderabad.',
     keywords:
@@ -77,11 +78,11 @@ const PAGE_META: Record<string, PageMeta> = {
       'Nomula Prasanna Kumar P videos, Nomula Law Firm YouTube, legal awareness Telangana, Advocate Nomula Prasanna Kumar P',
   },
   '/contact': {
-    title: 'WhatsApp Enquiry & Contact — Advocate Nomula Prasanna Kumar P | Nomula Law Firm Uppal',
+    title: 'Contact Best Advocates & Associates Near Me — Uppal, Kukatpally, Rajendranagar, Medchal, Malkajgiri | Nomula Law Firm',
     description:
-      'Contact Advocate Nomula Prasanna Kumar P & Nomula Law Firm on WhatsApp (+91 9866769461) or visit # 2-3-35/4/A, Beside ICICI Bank, Devilal Complex Main Road, Uppal, Medchal-Malkajgiri Dist - 500039.',
+      'Contact Advocate Nomula Prasanna Kumar P (Prasanna) & Nomula Law Firm offices across Rajendranagar, Uppal, Kukatpally, Medchal & Malkajgiri. WhatsApp +91 9866769461 | 6301142868 | 8374389299.',
     keywords:
-      'Nomula Prasanna Kumar contact, Nomula Law Firm Uppal, advocate near Uppal, advocate WhatsApp Hyderabad, 9866769461, lawyer near me Uppal',
+      'best advocates near me, best lawyers near me, best associates near me, Prasanna Kumar advocate contact, Nomula Law Firm Uppal, Nomula Law Firm Kukatpally, advocate near Uppal, advocate near Kukatpally, advocate near Rajendranagar, advocate near Medchal Malkajgiri',
   },
   '/disclaimer': {
     title: 'Copyright & Disclaimer — Nomula Law Firm | Advocate Nomula Prasanna Kumar P',
@@ -90,17 +91,17 @@ const PAGE_META: Record<string, PageMeta> = {
     keywords: 'Nomula Law Firm disclaimer, Bar Council of India notice, copyright',
   },
   '/sitemap': {
-    title: 'Sitemap — Advocate Nomula Prasanna Kumar P | Nomula Law Firm & Telangana Courts',
+    title: 'Sitemap — Advocate Nomula Prasanna Kumar P | Best Advocates & Courts Near Uppal, Kukatpally, Rajendranagar, Medchal, Malkajgiri',
     description:
-      'Complete sitemap for Advocate Nomula Prasanna Kumar P and Nomula Law Firm covering all Telangana court jurisdictions: High Court, Uppal, Hyderabad, Kukatpally, Rajendranagar, LB Nagar, Nampally, Medchal & Malkajgiri.',
+      'Complete sitemap for Advocate Nomula Prasanna Kumar P and Nomula Law Firm covering Supreme Court, High Court, Uppal, Hyderabad, Kukatpally, Rajendranagar, LB Nagar, Nampally, Medchal & Malkajgiri.',
     keywords: DEFAULT_KEYWORDS,
   },
   '/developers': {
-    title: 'Venkat Asrith & Sunny Pendela — Web Developers | Nomula Law Firm',
+    title: 'Venkat Asrith & Sunny Pendela — Web Developers | LinkedIn Profiles | Nomula Law Firm',
     description:
-      'Web engineering and React TypeScript development by Venkat Asrith and Sunny Pendela for Nomula Law Firm — Advocate Nomula Prasanna Kumar P.',
+      'Web engineering and design by Venkat Asrith (linkedin.com/in/venkatasrith) and Sunny Pendela (linkedin.com/in/sunny-pendela) — React, TypeScript & full-stack web developers for Nomula Law Firm.',
     keywords:
-      'Venkat Asrith, Sunny Pendela, Venkat Asrith web developer, Sunny Pendela web developer, React TypeScript developer Hyderabad, Nomula Law Firm developers',
+      'Venkat Asrith, Sunny Pendela, Venkat Asrith LinkedIn, Sunny Pendela LinkedIn, venkatasrith, sunny-pendela, Venkat Asrith web developer, Sunny Pendela web developer, React TypeScript developer Hyderabad, Nomula Law Firm developers',
   },
 };
 
@@ -141,6 +142,14 @@ function RouteEffects() {
   return null;
 }
 
+function RouteFallback() {
+  return (
+    <div className="container page-loading" role="status" aria-live="polite">
+      Loading page…
+    </div>
+  );
+}
+
 function AppShell() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
@@ -166,22 +175,24 @@ function AppShell() {
       />
 
       <main className="app-main" id="main-content">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/practice" element={<PracticePage />} />
-          <Route path="/experience" element={<ExperiencePage />} />
-          <Route path="/media" element={<RecordsPage />} />
-          <Route path="/records" element={<Navigate to="/media" replace />} />
-          <Route path="/gallery" element={<GalleryPage />} />
-          <Route path="/videos" element={<VideosPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/disclaimer" element={<DisclaimerPage />} />
-          <Route path="/copyright" element={<Navigate to="/disclaimer" replace />} />
-          <Route path="/sitemap" element={<SitemapPage />} />
-          <Route path="/developers" element={<DevelopersPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/practice" element={<PracticePage />} />
+            <Route path="/experience" element={<ExperiencePage />} />
+            <Route path="/media" element={<RecordsPage />} />
+            <Route path="/records" element={<Navigate to="/media" replace />} />
+            <Route path="/gallery" element={<GalleryPage />} />
+            <Route path="/videos" element={<VideosPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/disclaimer" element={<DisclaimerPage />} />
+            <Route path="/copyright" element={<Navigate to="/disclaimer" replace />} />
+            <Route path="/sitemap" element={<SitemapPage />} />
+            <Route path="/developers" element={<DevelopersPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
       </main>
 
       <SiteFooter />

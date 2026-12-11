@@ -26,6 +26,7 @@ export function PracticePage() {
                   alt={area.imageAlt}
                   className="practice-img"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
 

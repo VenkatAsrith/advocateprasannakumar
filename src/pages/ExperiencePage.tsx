@@ -30,6 +30,7 @@ export function ExperiencePage() {
                     alt={court.imageAlt}
                     className="court-card-img"
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div className="court-card-body">

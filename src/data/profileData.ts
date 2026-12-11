@@ -80,8 +80,10 @@ export interface VideoBriefing {
 
 export interface DeveloperProfile {
   name: string;
+  initials: string;
   role: string;
   linkedinUrl: string;
+  avatarSrc?: string;
 }
 
 const BASE = import.meta.env.BASE_URL.endsWith('/')
@@ -624,11 +626,13 @@ export const VIDEO_BRIEFINGS: VideoBriefing[] = [
 export const DEVELOPERS: DeveloperProfile[] = [
   {
     name: 'Venkat Asrith',
+    initials: 'VA',
     role: 'Web Developer',
     linkedinUrl: 'https://www.linkedin.com/in/venkatasrith',
   },
   {
     name: 'Sunny Pendela',
+    initials: 'SP',
     role: 'Web Developer',
     linkedinUrl: 'https://www.linkedin.com/in/sunny-pendela/',
   },

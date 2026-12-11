@@ -79,6 +79,7 @@ export function RecordsPage() {
                   alt={item.title}
                   className="media-card-img"
                   loading="lazy"
+                  decoding="async"
                 />
               </button>
 

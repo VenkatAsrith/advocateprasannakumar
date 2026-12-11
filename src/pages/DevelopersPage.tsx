@@ -1,5 +1,31 @@
+import { useState } from 'react';
 import { PageNavBar } from '../components/PageNavBar';
-import { DEVELOPERS } from '../data/profileData';
+import { DEVELOPERS, DeveloperProfile } from '../data/profileData';
+
+function DeveloperAvatar({ dev }: { dev: DeveloperProfile }) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  if (dev.avatarSrc && !imgFailed) {
+    return (
+      <img
+        src={dev.avatarSrc}
+        alt={dev.name}
+        className="developer-avatar-img"
+        width={64}
+        height={64}
+        loading="lazy"
+        decoding="async"
+        onError={() => setImgFailed(true)}
+      />
+    );
+  }
+
+  return (
+    <span className="developer-avatar-fallback" aria-hidden="true">
+      {dev.initials}
+    </span>
+  );
+}
 
 export function DevelopersPage() {
   return (
@@ -31,6 +57,7 @@ export function DevelopersPage() {
                   '@type': 'Person',
                   name: dev.name,
                   jobTitle: dev.role,
+                  url: dev.linkedinUrl,
                   sameAs: dev.linkedinUrl,
                 },
               })),
@@ -46,15 +73,20 @@ export function DevelopersPage() {
               itemScope
               itemType="https://schema.org/Person"
             >
-              <span className="practice-num" aria-hidden="true">
-                0{index + 1}
-              </span>
-              <h2 className="practice-title" itemProp="name">
-                {dev.name}
-              </h2>
-              <p className="developer-role" itemProp="jobTitle">
-                {dev.role}
-              </p>
+              <div className="developer-head">
+                <DeveloperAvatar dev={dev} />
+                <div>
+                  <span className="practice-num" aria-hidden="true">
+                    0{index + 1}
+                  </span>
+                  <h2 className="practice-title" itemProp="name">
+                    {dev.name}
+                  </h2>
+                  <p className="developer-role" itemProp="jobTitle">
+                    {dev.role}
+                  </p>
+                </div>
+              </div>
               <div className="developer-actions">
                 <a
                   href={dev.linkedinUrl}

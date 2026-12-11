@@ -54,6 +54,7 @@ export function GalleryPage() {
                     alt={plate.plateTitle}
                     className="gallery-thumb-img"
                     loading="lazy"
+                    decoding="async"
                   />
                 ) : (
                   <div className="archive-plate">

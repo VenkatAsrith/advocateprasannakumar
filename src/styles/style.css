@@ -1874,6 +1874,46 @@ code {
   gap: 0.65rem;
 }
 
+.developer-head {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.developer-avatar-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold-border);
+  flex-shrink: 0;
+}
+
+.developer-avatar-fallback {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-border);
+  background: var(--ink-primary);
+  color: var(--gold-bright);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.page-loading {
+  padding-block: 4rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
 .developer-role {
   font-size: 0.78rem;
   font-weight: 500;

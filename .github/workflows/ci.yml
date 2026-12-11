@@ -41,6 +41,7 @@ jobs:
       - name: Verify required build outputs, SEO files & media assets
         run: |
           test -f dist/index.html
+          test -f dist/_headers
           test -f dist/sitemap.xml
           test -f dist/robots.txt
           grep -q "https://nomulalawfirm.in/" dist/sitemap.xml
