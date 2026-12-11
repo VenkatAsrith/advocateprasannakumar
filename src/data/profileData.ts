@@ -105,7 +105,7 @@ export const SITE_INFO = {
   whatsappNumber: '919182369461',
   whatsappDisplay: '+91 91823 69461',
   officeAddress:
-    '# 2-3-35/4/A, Beside ICICI Bank, Devilal Complex Main Road, Uppal, Medchal-Malkajgiri Dist - 500039',
+    'Nomula Law Firm, Devilal Complex, 2-3-35/4/A, Beside ICICI Bank, Uppal, Hyderabad, Telangana 500039',
   uppalMapUrl:
     'https://www.google.com/maps/dir/Nomula+law+firm,+Devilal+Complex,+2-3-35%2F4%2FA,+beside+ICICI+bank,+Uppal,+Hyderabad,+Telangana+500039/Nomula+law+firm,+Devilal+Complex,+2-3-35%2F4%2FA,+beside+ICICI+bank,+Uppal,+Hyderabad,+Telangana+500039/@17.3763133,78.4974803,12.9z/data=!4m13!4m12!1m5!1m1!1s0x3bcb9f00742023c7:0x4530c4ca6c50dae1!2m2!1d78.5669764!2d17.401066!1m5!1m1!1s0x3bcb9f00742023c7:0x4530c4ca6c50dae1!2m2!1d78.5669764!2d17.401066?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D',
   kukatpallyAddress:
@@ -462,7 +462,7 @@ export const MEDIA_FILES: MediaFileItem[] = [
     category: 'Chamber & Office',
     date: 'Uppal · Hyderabad',
     description:
-      'Client reception and consultation seating inside the Nomula Law Firm office at Devilal Complex Main Road, Uppal.',
+      'Client reception and consultation seating inside Nomula Law Firm, Devilal Complex, 2-3-35/4/A, Beside ICICI Bank, Uppal, Hyderabad, Telangana 500039.',
     fileUrl: assetUrl('assets/media/chamber-lounge.jpg'),
     mediaType: 'image',
   },
@@ -523,9 +523,9 @@ export const GALLERY_PLATES: GalleryPlate[] = [
     corner: 'PLATE 03',
     monogram: 'NLF',
     plateTitle: 'Nomula Law Firm Chamber',
-    plateSub: 'Uppal · Medchal-Malkajgiri',
+    plateSub: 'Uppal · Hyderabad 500039',
     captionTitle: 'Advocate Chamber & Case Library',
-    captionMeta: 'Devilal Complex Main Road · Uppal',
+    captionMeta: 'Devilal Complex, Beside ICICI Bank · Uppal',
     modalTitle: 'Nomula Law Firm — Main Chamber & Case Archive',
     modalCaption:
       'Main advocate chamber and litigation archive housing High Court, Sessions, and District Court case files.',
@@ -542,7 +542,7 @@ export const GALLERY_PLATES: GalleryPlate[] = [
     captionMeta: 'Official Chamber Board · Uppal',
     modalTitle: 'Nomula Law Firm — Chamber Nameplate',
     modalCaption:
-      'Official chamber signboard at # 2-3-35/4/A, Beside ICICI Bank, Devilal Complex Main Road, Uppal, Medchal-Malkajgiri Dist - 500039.',
+      'Official chamber signboard at Nomula Law Firm, Devilal Complex, 2-3-35/4/A, Beside ICICI Bank, Uppal, Hyderabad, Telangana 500039.',
     imgSrc: assetUrl('assets/media/chamber-signboard.jpg'),
   },
 ];

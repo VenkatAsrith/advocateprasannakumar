@@ -56,7 +56,7 @@ function buildSearchIndex(): SearchEntry[] {
       category: 'Office & Contact',
       title: 'Head Office — Uppal Chamber & Navigate',
       snippet: `${SITE_INFO.officeAddress} · Main Contact & WhatsApp: ${SITE_INFO.whatsappDisplay}`,
-      keywords: 'uppal head office devilal complex icici bank navigate map directions 500039 91823 69461 whatsapp contact',
+      keywords: 'uppal head office devilal complex 2-3-35/4/a beside icici bank hyderabad telangana 500039 navigate map directions 91823 69461 whatsapp contact',
       path: '/contact',
     },
     {

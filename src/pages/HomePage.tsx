@@ -36,6 +36,14 @@ export function HomePage() {
               <Link to="/contact" className="btn btn-outline">
                 Contact Chamber
               </Link>
+              <a
+                href={SITE_INFO.uppalMapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline"
+              >
+                Get Directions &#8599;
+              </a>
             </div>
 
             <dl className="hero-facts hero-facts-grid hero-animate" data-delay="5">

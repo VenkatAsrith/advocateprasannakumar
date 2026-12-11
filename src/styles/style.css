@@ -1918,6 +1918,9 @@ code {
 
 .contact-directions-wrap {
   margin-top: 0.65rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 
 .primary-phone-link {

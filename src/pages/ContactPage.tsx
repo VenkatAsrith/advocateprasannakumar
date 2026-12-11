@@ -37,6 +37,17 @@ function DirectionsIcon() {
 export function ContactPage() {
   const [topic, setTopic] = useState('General Legal Inquiry');
   const [note, setNote] = useState('');
+  const [copiedTarget, setCopiedTarget] = useState<'uppal' | 'kukatpally' | null>(null);
+
+  async function copyAddress(target: 'uppal' | 'kukatpally', text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedTarget(target);
+      window.setTimeout(() => setCopiedTarget((prev) => (prev === target ? null : prev)), 2200);
+    } catch {
+      // Clipboard API unavailable in restricted contexts
+    }
+  }
 
   const trimmedNote = note.trim();
   const whatsappText = trimmedNote
@@ -86,6 +97,13 @@ export function ContactPage() {
                       <DirectionsIcon />
                       <span>Get Directions — Uppal Head Office</span>
                     </a>
+                    <button
+                      type="button"
+                      className="btn btn-outline btn-sm"
+                      onClick={() => copyAddress('uppal', SITE_INFO.officeAddress)}
+                    >
+                      {copiedTarget === 'uppal' ? 'Address Copied' : 'Copy Address'}
+                    </button>
                   </div>
                 </dd>
               </div>
@@ -103,6 +121,13 @@ export function ContactPage() {
                       <DirectionsIcon />
                       <span>Get Directions — Kukatpally Branch</span>
                     </a>
+                    <button
+                      type="button"
+                      className="btn btn-outline btn-sm"
+                      onClick={() => copyAddress('kukatpally', SITE_INFO.kukatpallyAddress)}
+                    >
+                      {copiedTarget === 'kukatpally' ? 'Address Copied' : 'Copy Address'}
+                    </button>
                   </div>
                 </dd>
               </div>
@@ -150,7 +175,7 @@ export function ContactPage() {
               />
               <div>
                 <p className="contact-seal-title">{SITE_INFO.firmName}</p>
-                <p className="contact-seal-sub">Advocates &amp; Legal Counsel · Head Office: Uppal, Medchal-Malkajgiri</p>
+                <p className="contact-seal-sub">Advocates &amp; Legal Counsel · Uppal, Hyderabad · Telangana 500039</p>
               </div>
             </div>
           </div>
