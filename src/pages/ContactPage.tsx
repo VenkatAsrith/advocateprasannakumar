@@ -53,8 +53,16 @@ export function ContactPage() {
                 </dd>
               </div>
               <div className="contact-row">
-                <dt>Office Address</dt>
+                <dt>Office Locations</dt>
+                <dd>{SITE_INFO.officeLocations.join(' · ')}</dd>
+              </div>
+              <div className="contact-row">
+                <dt>Uppal Office</dt>
                 <dd>{SITE_INFO.officeAddress}</dd>
+              </div>
+              <div className="contact-row">
+                <dt>Kukatpally Office</dt>
+                <dd>{SITE_INFO.kukatpallyAddress}</dd>
               </div>
               <div className="contact-row">
                 <dt>Cell / Telephone</dt>

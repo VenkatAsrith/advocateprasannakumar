@@ -32,6 +32,15 @@ export interface ExperienceItem {
   text: string;
 }
 
+export interface CourtForumItem {
+  id: string;
+  name: string;
+  location: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+}
+
 export interface MediaFileItem {
   id: string;
   title: string;
@@ -97,11 +106,15 @@ export const SITE_INFO = {
   phones: ['9866769461', '6301142868', '8374389299'],
   officeAddress:
     '# 2-3-35/4/A, Beside ICICI Bank, Devilal Complex Main Road, Uppal, Medchal-Malkajgiri Dist - 500039',
+  kukatpallyAddress:
+    'H No. 12-8-83/972/8/B, Ambedkar Nagar, Bhagya Nagar Colony, Khaitlapur (V), Kukatpally (M), Medchal-Malkajgiri Dist, TS - 500072',
+  officeLocations: ['Rajendranagar', 'Uppal', 'Kukatpally', 'Medchal', 'Malkajgiri'],
   location:
-    'Telangana, India (High Court, Uppal, Hyderabad, Kukatpally, Rajendranagar, LB Nagar, Nampally, Medchal & Malkajgiri Courts)',
+    'Telangana & Supreme Court of India (High Court, Uppal, Hyderabad, Kukatpally, Rajendranagar, LB Nagar, Nampally, Medchal & Malkajgiri Courts)',
 };
 
 export const COURT_JURISDICTIONS: string[] = [
+  'Supreme Court of India (New Delhi)',
   'High Court for the State of Telangana (Hyderabad)',
   'Nampally Criminal & Metropolitan Sessions Courts (Hyderabad)',
   'Uppal Courts (Medchal-Malkajgiri)',
@@ -319,7 +332,42 @@ export const PRACTICE_AREAS: PracticeArea[] = [
   },
 ];
 
+export const COURT_FORUMS: CourtForumItem[] = [
+  {
+    id: 'supreme-court',
+    name: 'Supreme Court of India',
+    location: 'New Delhi · Appellate & SLP Matters',
+    description:
+      'Handling Special Leave Petitions (SLPs), criminal and civil appeals, and constitutional matters before the Supreme Court of India.',
+    image: assetUrl('assets/images/courts/supreme-court.png'),
+    imageAlt: 'Supreme Court of India building',
+  },
+  {
+    id: 'high-court-telangana',
+    name: 'High Court for the State of Telangana',
+    location: 'Hyderabad · 10+ Years Practice',
+    description:
+      'Active representation in writ petitions, criminal appeals, bail petitions, NDPS, CBI, Cybercrime, CGST, and Customs matters.',
+    image: assetUrl('assets/images/courts/high-court-telangana.jpg'),
+    imageAlt: 'High Court for the State of Telangana building in Hyderabad',
+  },
+  {
+    id: 'district-trial-courts',
+    name: 'District, Sessions & Trial Courts',
+    location: 'Rajendranagar · Uppal · Kukatpally · Medchal · Malkajgiri',
+    description:
+      'Regular appearances across Ranga Reddy (LB Nagar), Rajendranagar, Uppal, Kukatpally, Medchal, Malkajgiri, and Nampally Courts.',
+    image: assetUrl('assets/images/courts/district-court.jpg'),
+    imageAlt: 'District and Sessions Court complex in Telangana',
+  },
+];
+
 export const EXPERIENCE_ITEMS: ExperienceItem[] = [
+  {
+    tag: 'Appellate Forum',
+    title: 'Supreme Court of India, New Delhi',
+    text: 'Handling Special Leave Petitions (SLPs), appellate briefs, and statutory matters taken up before the Supreme Court of India.',
+  },
   {
     tag: '10+ Years Standing',
     title: 'High Court for the State of Telangana, Hyderabad',

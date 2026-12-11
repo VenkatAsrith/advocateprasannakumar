@@ -1012,8 +1012,72 @@ code {
   color: var(--ink-muted);
 }
 
-/* Section C: Experience Timeline
+/* Section C: Experience Timeline & Courts
    ========================================================================== */
+.courts-showcase {
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.courts-heading {
+  margin-bottom: 1.25rem;
+}
+
+.courts-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.court-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-hairline);
+  border-top: 2px solid var(--gold-border);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--transition-base);
+}
+
+.court-card:hover {
+  border-color: var(--gold-accent);
+}
+
+.court-card-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--bg-secondary);
+}
+
+.court-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s var(--ease-editorial);
+}
+
+.court-card:hover .court-card-img {
+  transform: scale(1.03);
+}
+
+.court-card-body {
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex-grow: 1;
+}
+
+.court-card-sub {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
 .timeline {
   border-top: 2px solid var(--gold-border);
 }
@@ -2226,7 +2290,8 @@ code {
 
   .practice-grid,
   .directory-grid,
-  .records-grid {
+  .records-grid,
+  .courts-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 

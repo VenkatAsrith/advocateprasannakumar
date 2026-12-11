@@ -1,5 +1,5 @@
 import { PageNavBar } from '../components/PageNavBar';
-import { EXPERIENCE_ITEMS } from '../data/profileData';
+import { COURT_FORUMS, EXPERIENCE_ITEMS } from '../data/profileData';
 
 export function ExperiencePage() {
   return (
@@ -13,8 +13,33 @@ export function ExperiencePage() {
             </h1>
           </div>
           <p className="section-lead">
-            An overview of legal qualifications, bar association membership, courtroom appearances across Telangana forums, and institutional service.
+            An overview of legal qualifications, bar association membership, courtroom appearances across the Supreme Court, High Court, and Telangana District &amp; Trial forums, and institutional service.
           </p>
+        </div>
+
+        <div className="courts-showcase" aria-labelledby="courts-heading">
+          <h2 className="narrative-heading courts-heading" id="courts-heading">
+            Courts &amp; Judicial Forums
+          </h2>
+          <div className="courts-grid">
+            {COURT_FORUMS.map((court) => (
+              <article className="court-card" key={court.id}>
+                <div className="court-card-media">
+                  <img
+                    src={court.image}
+                    alt={court.imageAlt}
+                    className="court-card-img"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="court-card-body">
+                  <p className="court-card-sub">{court.location}</p>
+                  <h3 className="practice-title">{court.name}</h3>
+                  <p className="practice-desc">{court.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
 
         <ol className="timeline" aria-label="Professional Timeline">

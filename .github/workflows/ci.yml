@@ -50,6 +50,9 @@ jobs:
           for img in ndps constitutional criminal cybercrime cgst customs cbi civil family ni-act endorsements statutory; do
             test -f "dist/assets/images/practice/${img}.jpg"
           done
+          test -f dist/assets/images/courts/supreme-court.png
+          test -f dist/assets/images/courts/high-court-telangana.jpg
+          test -f dist/assets/images/courts/district-court.jpg
           for media in hc-dome hc-portrait hc-steps hc-wing chamber-signboard chamber-entrance chamber-entrance-library chamber-lounge chamber-library chamber-desk; do
             test -f "dist/assets/media/${media}.jpg"
           done
