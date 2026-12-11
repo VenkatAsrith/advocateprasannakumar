@@ -1,5 +1,5 @@
 import { PageNavBar } from '../components/PageNavBar';
-import { ABOUT_NARRATIVES, DOSSIER_ROWS, INSTITUTIONAL_ENGAGEMENT } from '../data/profileData';
+import { ABOUT_NARRATIVES, DOSSIER_ROWS } from '../data/profileData';
 
 export function AboutPage() {
   return (
@@ -34,11 +34,6 @@ export function AboutPage() {
                   </span>
                 </div>
               ))}
-            </div>
-
-            <div className="institutional-card">
-              <h2 className="institutional-heading">{INSTITUTIONAL_ENGAGEMENT.heading}</h2>
-              <p className="institutional-body">{INSTITUTIONAL_ENGAGEMENT.body}</p>
             </div>
           </aside>
 

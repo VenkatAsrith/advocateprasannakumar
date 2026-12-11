@@ -18,25 +18,9 @@ export interface NarrativeBlock {
   body: string;
 }
 
-export type PracticeIconKey =
-  | 'ndps'
-  | 'constitutional'
-  | 'criminal'
-  | 'cybercrime'
-  | 'cgst'
-  | 'customs'
-  | 'cbi'
-  | 'civil'
-  | 'family'
-  | 'finance'
-  | 'endorsements'
-  | 'statutory';
-
 export interface PracticeArea {
   id: string;
-  icon: PracticeIconKey;
   title: string;
-  badge?: string;
   description: string;
   statutes: string;
   image: string;
@@ -130,26 +114,12 @@ export const SITE_INFO = {
   officeAddress:
     '# 2-3-35/4/A, Beside ICICI Bank, Devilal Complex Main Road, Uppal, Medchal-Malkajgiri Dist - 500039',
   uppalMapUrl:
-    'https://www.google.com/maps/search/?api=1&query=2-3-35%2F4%2FA%2C+Beside+ICICI+Bank%2C+Devilal+Complex+Main+Road%2C+Uppal%2C+Medchal-Malkajgiri+Dist%2C+Telangana+500039',
+    'https://www.google.com/maps/dir/Nomula+law+firm,+Devilal+Complex,+2-3-35%2F4%2FA,+beside+ICICI+bank,+Uppal,+Hyderabad,+Telangana+500039/Nomula+law+firm,+Devilal+Complex,+2-3-35%2F4%2FA,+beside+ICICI+bank,+Uppal,+Hyderabad,+Telangana+500039/@17.3763133,78.4974803,12.9z/data=!4m13!4m12!1m5!1m1!1s0x3bcb9f00742023c7:0x4530c4ca6c50dae1!2m2!1d78.5669764!2d17.401066!1m5!1m1!1s0x3bcb9f00742023c7:0x4530c4ca6c50dae1!2m2!1d78.5669764!2d17.401066?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D',
   kukatpallyAddress:
     'H No. 12-8-83/972/8/B, Ambedkar Nagar, Bhagya Nagar Colony, Khaitlapur (V), Kukatpally (M), Medchal-Malkajgiri Dist, TS - 500072',
   kukatpallyMapUrl:
     'https://www.google.com/maps/search/?api=1&query=12-8-83%2F972%2F8%2FB%2C+Ambedkar+Nagar%2C+Bhagya+Nagar+Colony%2C+Khaitlapur%2C+Kukatpally%2C+Medchal-Malkajgiri%2C+Telangana+500072',
   officeLocations: ['Uppal (Head Office)', 'Kukatpally', 'Rajendranagar', 'Medchal', 'Malkajgiri'],
-  branchChambers: [
-    {
-      name: 'Rajendranagar Chamber',
-      area: 'Rajendranagar Courts Jurisdiction, Telangana',
-    },
-    {
-      name: 'Medchal Chamber',
-      area: 'Medchal District & Trial Courts, Telangana',
-    },
-    {
-      name: 'Malkajgiri Chamber',
-      area: 'Malkajgiri Courts Jurisdiction, Telangana',
-    },
-  ],
   location:
     'Telangana & Supreme Court of India (High Court, Uppal, Hyderabad, Kukatpally, Rajendranagar, LB Nagar, Nampally, Medchal & Malkajgiri Courts)',
 };
@@ -194,7 +164,7 @@ export const HOME_OVERVIEW_LINKS = [
   {
     index: '03',
     title: 'Professional Experience',
-    description: '10+ years before the High Court for the State of Telangana, Kukatpally Court, and Sessions forums.',
+    description: 'More than a decade before the High Court for the State of Telangana, Kukatpally Court, and Sessions forums.',
     path: '/experience',
   },
   {
@@ -225,27 +195,13 @@ export const DOSSIER_ROWS: DossierRow[] = [
     highlight: true,
   },
   { label: 'Qualifications', value: 'LL.B., M.C.J. (Communication & Journalism)' },
-  { label: 'Designation', value: 'High Court Advocate · 10+ Years of Experience' },
-  { label: 'Core Specialization', value: 'NDPS (Narcotics) Specialist · Criminal, CBI, Cybercrime, CGST & Customs' },
+  { label: 'Designation', value: 'High Court Advocate · More Than a Decade of Experience' },
   {
     label: 'Primary Courts',
     value:
       'High Court for the State of Telangana; Hyderabad, Uppal, Kukatpally, Rajendranagar, LB Nagar, Nampally, Medchal & Malkajgiri Courts',
   },
-  {
-    label: 'Bar Association',
-    value: 'Bar Association, Ranga Reddy District Court (LB Nagar)',
-  },
-  {
-    label: 'Chamber Office',
-    value: '# 2-3-35/4/A, Beside ICICI Bank, Devilal Complex Main Road, Uppal, Medchal-Malkajgiri Dist - 500039',
-  },
 ];
-
-export const INSTITUTIONAL_ENGAGEMENT: NarrativeBlock = {
-  heading: 'Institutional Engagement & Public Interest',
-  body: 'Alongside active court representation, he serves with the Human Rights Protection Council of India (HRPCI) as Advisor, Legal Service Cell and Chairman, R.T.I. Cell for the Telangana State chapter, advancing statutory transparency, Right to Information awareness, and citizen legal literacy.',
-};
 
 export const ABOUT_NARRATIVES: NarrativeBlock[] = [
   {
@@ -254,7 +210,7 @@ export const ABOUT_NARRATIVES: NarrativeBlock[] = [
   },
   {
     heading: 'Professional Standing',
-    body: 'Led by Advocate Nomula Prasanna Kumar P, the practice brings over 10+ years of standing at the Bar with 5,000+ cases resolved across constitutional, criminal, narcotics (NDPS), white-collar, tax, and civil forums in Telangana—combining meticulous preparation, statutory precision, and resolute courtroom advocacy.',
+    body: 'Led by Advocate Nomula Prasanna Kumar P, the practice brings more than a decade of standing at the Bar with 5,000+ cases solved across constitutional, criminal, narcotics (NDPS), white-collar, tax, and civil forums in Telangana—combining meticulous preparation, statutory precision, and resolute courtroom advocacy.',
   },
   {
     heading: 'Educational Background',
@@ -269,9 +225,7 @@ export const ABOUT_NARRATIVES: NarrativeBlock[] = [
 export const PRACTICE_AREAS: PracticeArea[] = [
   {
     id: 'ndps-narcotics',
-    icon: 'ndps',
     title: 'NDPS & Narcotics Law',
-    badge: 'Specialist',
     description:
       'Dedicated defence and appellate representation in Narcotic Drugs and Psychotropic Substances matters, covering bail applications, search-and-seizure compliance, forensic challenges, and Special Court trials.',
     statutes: 'NDPS Act · Special Court Trials & Bail',
@@ -280,7 +234,6 @@ export const PRACTICE_AREAS: PracticeArea[] = [
   },
   {
     id: 'constitutional-writ',
-    icon: 'constitutional',
     title: 'Constitutional & Writ Litigation',
     description:
       'Writ petitions, habeas corpus, mandamus, and public-law proceedings invoked under Articles 226 and 227 before the High Court for the State of Telangana.',
@@ -290,7 +243,6 @@ export const PRACTICE_AREAS: PracticeArea[] = [
   },
   {
     id: 'criminal-law',
-    icon: 'criminal',
     title: 'Criminal Law & Procedure',
     description:
       'Comprehensive representation in criminal petitions, anticipatory and regular bail, quash petitions, criminal appeals, and Sessions trials across Telangana courts.',
@@ -300,7 +252,6 @@ export const PRACTICE_AREAS: PracticeArea[] = [
   },
   {
     id: 'cybercrime-digital',
-    icon: 'cybercrime',
     title: 'Cybercrime & Digital Offences',
     description:
       'Legal representation and defence in cybercrime investigations, online financial fraud, frozen bank accounts, electronic evidence, and Information Technology Act prosecutions.',
@@ -310,7 +261,6 @@ export const PRACTICE_AREAS: PracticeArea[] = [
   },
   {
     id: 'cgst-indirect-tax',
-    icon: 'cgst',
     title: 'CGST Cases & Indirect Tax',
     description:
       'Representation in Central Goods and Services Tax proceedings, show-cause notices, adjudication replies, summons, arrest/bail matters, and appellate tax disputes.',
@@ -320,7 +270,6 @@ export const PRACTICE_AREAS: PracticeArea[] = [
   },
   {
     id: 'customs-trade',
-    icon: 'customs',
     title: 'Customs & Trade Enforcement',
     description:
       'Defence and adjudication representation in customs seizures, confiscation proceedings, DRI inquiries, and statutory appeals under the Customs framework.',
@@ -330,7 +279,6 @@ export const PRACTICE_AREAS: PracticeArea[] = [
   },
   {
     id: 'cbi-special-court',
-    icon: 'cbi',
     title: 'CBI & Special Court Defence',
     description:
       'Criminal defence and trial advocacy in Central Bureau of Investigation prosecutions, economic offences, and anti-corruption proceedings before Special CBI Courts.',
@@ -340,7 +288,6 @@ export const PRACTICE_AREAS: PracticeArea[] = [
   },
   {
     id: 'civil-specific-relief',
-    icon: 'civil',
     title: 'Civil & Specific Relief',
     description:
       'Civil suits, title and injunction matters, recovery proceedings, and equitable remedies before civil and district courts.',
@@ -350,7 +297,6 @@ export const PRACTICE_AREAS: PracticeArea[] = [
   },
   {
     id: 'family-matrimonial',
-    icon: 'family',
     title: 'Family & Matrimonial Law',
     description:
       'Proceedings before Family Courts and Magistrate forums involving matrimonial reliefs, custody, maintenance, and statutory domestic protections.',
@@ -360,7 +306,6 @@ export const PRACTICE_AREAS: PracticeArea[] = [
   },
   {
     id: 'negotiable-instruments',
-    icon: 'finance',
     title: 'Negotiable Instruments & Financial Law',
     description:
       'Statutory complaints, defence, compounding, and appellate proceedings arising under Section 138 and allied provisions of the Negotiable Instruments framework.',
@@ -370,7 +315,6 @@ export const PRACTICE_AREAS: PracticeArea[] = [
   },
   {
     id: 'endorsements-documentation',
-    icon: 'endorsements',
     title: 'Endorsements & Legal Documentation',
     description:
       'Legal endorsements, statutory attestations, title scrutiny, legal opinions, affidavits, and formal documentation for individuals and commercial entities.',
@@ -380,7 +324,6 @@ export const PRACTICE_AREAS: PracticeArea[] = [
   },
   {
     id: 'special-statutory',
-    icon: 'statutory',
     title: 'Special Statutory Matters',
     description:
       'Representation under specialized Central enactments before designated special courts, motor accident tribunals, and statutory forums in Telangana.',
@@ -403,7 +346,7 @@ export const COURT_FORUMS: CourtForumItem[] = [
   {
     id: 'high-court-telangana',
     name: 'High Court for the State of Telangana',
-    location: 'Hyderabad · 10+ Years Practice',
+    location: 'Hyderabad · More Than a Decade Practice',
     description:
       'Active representation in writ petitions, criminal appeals, bail petitions, NDPS, CBI, Cybercrime, CGST, and Customs matters.',
     image: assetUrl('assets/images/courts/high-court-telangana.jpg'),
@@ -430,17 +373,17 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   },
   {
     id: 'high-court-telangana',
-    pointLabel: '10+ Years at High Court of Telangana',
-    tag: '10+ Years Standing',
+    pointLabel: 'More Than a Decade at High Court of Telangana',
+    tag: 'High Court Practice',
     title: 'High Court for the State of Telangana, Hyderabad',
-    text: 'Over 10+ years of active litigation experience before the High Court for the State of Telangana in constitutional writ petitions, criminal quash and bail matters, NDPS appeals, CBI, Cybercrime, CGST, and Customs proceedings.',
+    text: 'More than a decade of active litigation experience before the High Court for the State of Telangana in constitutional writ petitions, criminal quash and bail matters, NDPS appeals, CBI, Cybercrime, CGST, and Customs proceedings.',
   },
   {
     id: 'ndps-special-enforcement',
     pointLabel: 'NDPS, CBI, Customs, CGST & Cybercrime Defence',
-    tag: 'Specialist Practice',
+    tag: 'Dedicated Focus',
     title: 'NDPS (Narcotics) & Special Enforcement Defence',
-    text: 'Dedicated specialist in NDPS Act litigation alongside representation in CBI, Customs, CGST, and Cybercrime cases across Special Courts and appellate forums.',
+    text: 'Dedicated practice in NDPS Act litigation alongside representation in CBI, Customs, CGST, and Cybercrime cases across Special Courts and appellate forums.',
   },
   {
     id: 'trial-sessions-forums',
@@ -575,12 +518,12 @@ export const GALLERY_PLATES: GalleryPlate[] = [
     corner: 'PLATE 01',
     monogram: 'THC',
     plateTitle: 'High Court for the State of Telangana',
-    plateSub: 'Hyderabad · 10+ Years Practice',
+    plateSub: 'Hyderabad · More Than a Decade Practice',
     captionTitle: 'Telangana High Court Facade',
     captionMeta: 'Judicial Forum · Hyderabad',
     modalTitle: 'High Court for the State of Telangana — Counsel Practice',
     modalCaption:
-      'Over 10+ years of active appearances before the High Court for the State of Telangana across writ, criminal, NDPS, CBI, CGST, Customs, and cybercrime matters.',
+      'More than a decade of active appearances before the High Court for the State of Telangana across writ, criminal, NDPS, CBI, CGST, Customs, and cybercrime matters.',
     imgSrc: assetUrl('assets/media/hc-dome.jpg'),
   },
   {

@@ -39,7 +39,7 @@ const PAGE_META: Record<string, PageMeta> = {
   '/about': {
     title: 'About Advocate Nomula Prasanna Kumar P (Prasanna) | Best Advocates & Lawyers Near Me — Nomula Law Firm',
     description:
-      'Profile of Advocate Nomula Prasanna Kumar P (Prasanna Kumar, LL.B., M.C.J.), founder of Nomula Law Firm, 10+ years standing at High Court Telangana, NDPS Narcotics Specialist, Uppal & Kukatpally chambers.',
+      'Profile of Advocate Nomula Prasanna Kumar P (Prasanna Kumar, LL.B., M.C.J.), founder of Nomula Law Firm, more than a decade of standing at High Court Telangana, NDPS Narcotics, Uppal & Kukatpally chambers.',
     keywords:
       'Nomula Prasanna Kumar, Nomula Prasanna Kumar P, Advocate Prasanna, Prasanna Kumar lawyer, best advocates near me, best lawyers near me, best associates near me, High Court advocate Telangana, NDPS specialist Hyderabad',
   },
@@ -53,7 +53,7 @@ const PAGE_META: Record<string, PageMeta> = {
   '/experience': {
     title: 'Courts & Experience — Advocate Nomula Prasanna Kumar P | Supreme Court, High Court, Kukatpally, Rajendranagar, Uppal, Medchal & Malkajgiri',
     description:
-      '10+ years of litigation by Advocate Nomula Prasanna Kumar P (Prasanna) before Supreme Court of India, High Court for the State of Telangana, Rajendranagar, Uppal, Kukatpally, Medchal, Malkajgiri, LB Nagar & Nampally Courts.',
+      'More than a decade of litigation by Advocate Nomula Prasanna Kumar P (Prasanna) before Supreme Court of India, High Court for the State of Telangana, Rajendranagar, Uppal, Kukatpally, Medchal, Malkajgiri, LB Nagar & Nampally Courts.',
     keywords:
       'Nomula Prasanna Kumar P experience, best advocates in Hyderabad, best lawyers near me, Supreme Court advocate, High Court Telangana advocate, Kukatpally court advocate, Rajendranagar court advocate, Uppal court advocate, Medchal Malkajgiri advocate, Nampally LB Nagar court advocate',
   },

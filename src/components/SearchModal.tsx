@@ -39,8 +39,8 @@ function buildSearchIndex(): SearchEntry[] {
       id: 'page-home',
       category: 'Page',
       title: 'Home — Advocate Nomula Prasanna Kumar P',
-      snippet: 'High Court Advocate · 10+ Years · 5,000+ Cases Solved · NDPS Specialist · Nomula Law Firm',
-      keywords: 'home nomula prasanna kumar advocate high court telangana 5000 cases',
+      snippet: 'High Court Advocate · More Than a Decade · 5,000+ Cases Solved · NDPS (Narcotics) · Nomula Law Firm',
+      keywords: 'home nomula prasanna kumar advocate high court telangana 5000 cases decade',
       path: '/',
     },
     {
@@ -116,7 +116,7 @@ function buildSearchIndex(): SearchEntry[] {
       category: 'Practice Area',
       title: area.title,
       snippet: `${area.statutes} — ${area.description}`,
-      keywords: `${area.title} ${area.badge || ''} ${area.statutes} ${area.description}`,
+      keywords: `${area.title} ${area.statutes} ${area.description}`,
       path: `/practice?open=${area.id}`,
     });
   }

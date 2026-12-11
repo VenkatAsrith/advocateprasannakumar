@@ -36,7 +36,7 @@ export function ExperiencePage() {
         </div>
 
         <nav className="exp-keypoints-panel" aria-label="Key Experience Discussion Points">
-          <p className="exp-keypoints-kicker">Key Discussion Points — Select to Jump</p>
+          <p className="exp-keypoints-kicker">Key Discussion Points</p>
           <div className="exp-keypoints-grid">
             <button
               type="button"

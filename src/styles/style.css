@@ -630,11 +630,11 @@ code {
 
 .identity-name {
   font-family: var(--font-serif);
-  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  font-size: clamp(1.75rem, 6.2vw, 2rem);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  line-height: 1.2;
+  line-height: 1.18;
   color: var(--gold-accent);
 }
 
@@ -1907,23 +1907,17 @@ code {
   gap: 0.4rem 1.25rem;
 }
 
-.contact-row dd a {
+.contact-row dd a:not(.btn) {
   border-bottom: 1px solid var(--gold-border);
   transition: color var(--transition-base);
 }
 
-.contact-row dd a:hover {
+.contact-row dd a:not(.btn):hover {
   color: var(--gold-accent);
 }
 
-.inline-map-link {
-  display: inline-block;
-  margin-top: 0.45rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold-accent);
+.contact-directions-wrap {
+  margin-top: 0.65rem;
 }
 
 .primary-phone-link {
@@ -2890,6 +2884,12 @@ code {
     order: 0;
     max-width: 440px;
     justify-self: end;
+  }
+
+  .identity-name {
+    font-size: 2rem;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
   }
 
   .about-layout {

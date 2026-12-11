@@ -33,7 +33,7 @@ export function SiteFooter() {
               rel="noopener noreferrer"
               className="footer-map-link"
             >
-              Navigate to Uppal Head Office &#8599;
+              Get Directions — Uppal Head Office &#8599;
             </a>
           </div>
 

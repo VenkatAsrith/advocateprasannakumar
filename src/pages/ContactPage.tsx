@@ -16,11 +16,11 @@ function WhatsAppIcon() {
   );
 }
 
-function NavigateIcon() {
+function DirectionsIcon() {
   return (
     <svg
-      width="16"
-      height="16"
+      width="15"
+      height="15"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -76,28 +76,34 @@ export function ContactPage() {
                 <dt>Head Office — Uppal</dt>
                 <dd>
                   <p>{SITE_INFO.officeAddress}</p>
-                  <a
-                    href={SITE_INFO.uppalMapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-map-link"
-                  >
-                    Navigate to Uppal Head Office &#8599;
-                  </a>
+                  <div className="contact-directions-wrap">
+                    <a
+                      href={SITE_INFO.uppalMapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary btn-sm"
+                    >
+                      <DirectionsIcon />
+                      <span>Get Directions — Uppal Head Office</span>
+                    </a>
+                  </div>
                 </dd>
               </div>
               <div className="contact-row">
                 <dt>Kukatpally Office</dt>
                 <dd>
                   <p>{SITE_INFO.kukatpallyAddress}</p>
-                  <a
-                    href={SITE_INFO.kukatpallyMapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-map-link"
-                  >
-                    Navigate to Kukatpally Branch &#8599;
-                  </a>
+                  <div className="contact-directions-wrap">
+                    <a
+                      href={SITE_INFO.kukatpallyMapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-outline btn-sm"
+                    >
+                      <DirectionsIcon />
+                      <span>Get Directions — Kukatpally Branch</span>
+                    </a>
+                  </div>
                 </dd>
               </div>
               <div className="contact-row">
@@ -210,82 +216,7 @@ export function ContactPage() {
           </div>
         </div>
 
-        <section className="navigate-section" aria-labelledby="navigate-heading">
-          <div className="navigate-header">
-            <p className="section-index">CHAMBER NAVIGATION</p>
-            <h2 className="narrative-heading" id="navigate-heading">
-              Navigate to Our Offices
-            </h2>
-          </div>
-
-          <div className="navigate-grid">
-            <article className="navigate-card navigate-card-head">
-              <div className="navigate-card-top">
-                <span className="practice-badge">Head Office</span>
-                <span className="navigate-district">Uppal · 500039</span>
-              </div>
-              <h3 className="practice-title">Uppal Main Chamber</h3>
-              <p className="navigate-address">{SITE_INFO.officeAddress}</p>
-              <div className="navigate-actions">
-                <a
-                  href={SITE_INFO.uppalMapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-primary btn-sm"
-                >
-                  <NavigateIcon />
-                  <span>Navigate to Uppal</span>
-                </a>
-                <a
-                  href="tel:+919182369461"
-                  className="btn btn-outline btn-sm"
-                >
-                  Call 91823 69461
-                </a>
-              </div>
-            </article>
-
-            <article className="navigate-card">
-              <div className="navigate-card-top">
-                <span className="navigate-tag">Branch Office</span>
-                <span className="navigate-district">Kukatpally · 500072</span>
-              </div>
-              <h3 className="practice-title">Kukatpally Chamber</h3>
-              <p className="navigate-address">{SITE_INFO.kukatpallyAddress}</p>
-              <div className="navigate-actions">
-                <a
-                  href={SITE_INFO.kukatpallyMapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-outline btn-sm"
-                >
-                  <NavigateIcon />
-                  <span>Navigate to Kukatpally</span>
-                </a>
-              </div>
-            </article>
-
-            <article className="navigate-card">
-              <div className="navigate-card-top">
-                <span className="navigate-tag">Regional Coverage</span>
-                <span className="navigate-district">Telangana Courts</span>
-              </div>
-              <h3 className="practice-title">Branch Chambers &amp; Forums</h3>
-              <ul className="navigate-branch-list">
-                {SITE_INFO.branchChambers.map((branch) => (
-                  <li key={branch.name}>
-                    <strong>{branch.name}:</strong> {branch.area}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          </div>
-        </section>
-
-        <PageNavBar
-          prev={{ label: 'Videos & Briefings', path: '/videos' }}
-          next={{ label: 'Back to Home', path: '/' }}
-        />
+        <PageNavBar next={{ label: 'Back to Home', path: '/' }} />
       </div>
     </section>
   );
