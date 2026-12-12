@@ -34,7 +34,7 @@ export function RecordsPage() {
       <div className="container">
         <div className="section-header section-header-split">
           <div>
-            <p className="section-index">04 / PHOTOGRAPHS &amp; ARCHIVE</p>
+            <p className="section-index">PHOTOGRAPHS &amp; ARCHIVE</p>
             <h1 className="section-title" id="media-heading">
               Media Archive
             </h1>

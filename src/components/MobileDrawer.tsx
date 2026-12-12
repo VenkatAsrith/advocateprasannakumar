@@ -70,7 +70,7 @@ export function MobileDrawer({ isOpen, onClose, onOpenSearch }: MobileDrawerProp
                   className={({ isActive }) => `mobile-nav-link${isActive ? ' is-active' : ''}`}
                   onClick={onClose}
                 >
-                  <span>{item.index}</span> {item.mobileLabel}
+                  {item.mobileLabel}
                 </NavLink>
               </li>
             ))}

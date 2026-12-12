@@ -187,7 +187,7 @@ export const ABOUT_NARRATIVES: NarrativeBlock[] = [
   },
   {
     heading: 'Professional Standing',
-    body: 'Led by Advocate Nomula Prasanna Kumar P, the practice brings more than a decade of standing at the Bar with 5,000+ cases solved across constitutional, criminal, narcotics (NDPS), white-collar, tax, and civil forums in Telangana—combining meticulous preparation, statutory precision, and resolute courtroom advocacy.',
+    body: 'Led by Advocate Nomula Prasanna Kumar P, the practice brings more than a decade of standing at the Bar with 5,000+ cases solved across constitutional, criminal, narcotics (NDPS), white-collar, tax, and civil forums in Telangana—combining meticulous preparation, statutory precision, and resolute courtroom advocacy across NDPS & Narcotics Law, Constitutional & Writ Litigation, Criminal Law & Procedure, Cybercrime & Digital Offences, CGST Cases & Indirect Tax, Customs & Trade Enforcement, CBI & Special Court Defence, Civil & Specific Relief, Family & Matrimonial Law, Negotiable Instruments & Financial Law, Endorsements & Legal Documentation, and Special Statutory Matters.',
   },
   {
     heading: 'Educational Background',

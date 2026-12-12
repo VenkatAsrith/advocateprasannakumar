@@ -6,7 +6,7 @@ export function AboutPage() {
     <section className="section section-muted page-section page-fade" aria-labelledby="about-heading">
       <div className="container">
         <div className="section-header">
-          <p className="section-index">01 / BIOGRAPHY</p>
+          <p className="section-index">BIOGRAPHY</p>
           <h1 className="section-title" id="about-heading">
             About the Advocate
           </h1>

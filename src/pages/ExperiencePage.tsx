@@ -25,7 +25,7 @@ export function ExperiencePage() {
       <div className="container">
         <div className="section-header section-header-split">
           <div>
-            <p className="section-index">03 / CHRONICLE &amp; COURTS</p>
+            <p className="section-index">CHRONICLE &amp; COURTS</p>
             <h1 className="section-title" id="experience-heading">
               Professional Experience
             </h1>

@@ -121,9 +121,6 @@ export function HomePage() {
           <div className="directory-grid">
             {HOME_OVERVIEW_LINKS.map((item) => (
               <Link key={item.path} to={item.path} className="directory-card">
-                <span className="practice-num" aria-hidden="true">
-                  {item.index}
-                </span>
                 <h3 className="practice-title">{item.title}</h3>
                 <p className="practice-desc">{item.description}</p>
                 <span className="directory-card-link">Open Page &rarr;</span>

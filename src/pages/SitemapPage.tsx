@@ -30,18 +30,18 @@ export function SitemapPage() {
               {NAV_ITEMS.map((item) => (
                 <li key={item.path}>
                   <Link to={item.path} className="sitemap-link">
-                    <span>{item.index}</span> {item.mobileLabel}
+                    <span>&sect;</span> {item.mobileLabel}
                   </Link>
                 </li>
               ))}
               <li>
                 <Link to="/disclaimer" className="sitemap-link">
-                  <span>08</span> Copyright &amp; Disclaimer
+                  <span>&sect;</span> Copyright &amp; Disclaimer
                 </Link>
               </li>
               <li>
                 <Link to="/developers" className="sitemap-link">
-                  <span>09</span> Developers
+                  <span>&sect;</span> Developers
                 </Link>
               </li>
               <li>

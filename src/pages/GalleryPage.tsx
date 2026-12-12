@@ -25,7 +25,7 @@ export function GalleryPage() {
       <div className="container">
         <div className="section-header section-header-split">
           <div>
-            <p className="section-index">05 / PUBLIC ACTIVITIES</p>
+            <p className="section-index">PUBLIC ACTIVITIES</p>
             <h1 className="section-title" id="gallery-heading">
               Public Activities &amp; Visual Archive
             </h1>

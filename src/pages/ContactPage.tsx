@@ -60,7 +60,7 @@ export function ContactPage() {
     <section className="section section-muted page-section page-fade" aria-labelledby="contact-heading">
       <div className="container">
         <div className="section-header">
-          <p className="section-index">07 / CHAMBER CONTACT</p>
+          <p className="section-index">CHAMBER CONTACT</p>
           <h1 className="section-title" id="contact-heading">
             Contact Chamber
           </h1>

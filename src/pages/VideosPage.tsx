@@ -11,7 +11,7 @@ export function VideosPage() {
       <div className="container">
         <div className="section-header section-header-split">
           <div>
-            <p className="section-index">06 / AUDIO-VISUAL BRIEFINGS</p>
+            <p className="section-index">AUDIO-VISUAL BRIEFINGS</p>
             <h1 className="section-title" id="videos-heading">
               Videos &amp; Briefings
             </h1>

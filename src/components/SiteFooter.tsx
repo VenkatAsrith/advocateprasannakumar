@@ -64,6 +64,17 @@ export function SiteFooter() {
                 {SITE_INFO.email}
               </a>
             </p>
+            <p className="footer-col-text">
+              Instagram:{' '}
+              <a
+                href={SITE_INFO.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-link-inline"
+              >
+                {SITE_INFO.instagramHandle}
+              </a>
+            </p>
           </div>
         </div>
 
